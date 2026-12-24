@@ -14,4 +14,4 @@ npx expo start
 ```
 Built with React Native (Expo). Prototype screens are in `screens/`.
 
-Team project with Dileep ([Drool3008](https://github.com/Drool3008)) and team. Interview material is kept private.
+Team project with [Drool3008](https://github.com/Drool3008). Interview material is kept private.

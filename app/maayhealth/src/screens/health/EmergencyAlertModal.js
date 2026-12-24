@@ -1,13 +1,20 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Linking, Alert } from 'react-native';
 import { C } from '../../theme/colors';
 
-export default function EmergencyAlertModal({ visible, onClose, onCallASHA, onCallDoctor }) {
+// Opens the phone's dialler; the user still presses call.
+const dial = (number) =>
+  Linking.openURL(`tel:${number.replace(/ /g, '')}`)
+    .catch(() => Alert.alert('Could not open the phone app', `Please dial ${number}`));
+
+const ASHA_NUMBER = '+91 94830 12345';
+
+export default function EmergencyAlertModal({ visible, onClose, onCallDoctor }) {
   if (!visible) return null;
 
   return (
     <View style={s.overlay}>
-      <View style={s.safe}>
+      <ScrollView style={s.safe} contentContainerStyle={s.scroll}>
         <View style={s.alertBanner}>
           <Text style={s.alertEmoji}>🚨</Text>
           <Text style={s.alertTitle}>Emergency Alert</Text>
@@ -24,11 +31,11 @@ export default function EmergencyAlertModal({ visible, onClose, onCallASHA, onCa
 
           <Text style={s.actLabel}>IMMEDIATE ACTIONS</Text>
 
-          <TouchableOpacity style={s.actionCard} onPress={onCallASHA}>
+          <TouchableOpacity style={s.actionCard} onPress={() => dial(ASHA_NUMBER)}>
             <View style={s.actionIcon}><Text style={s.actionIconTxt}>📞</Text></View>
             <View style={s.actionInfo}>
               <Text style={s.actionTitle}>Call ASHA Worker</Text>
-              <Text style={s.actionSub}>Your local ASHA: Kavitha · +91 94830 12345</Text>
+              <Text style={s.actionSub}>Your local ASHA: Kavitha · {ASHA_NUMBER}</Text>
             </View>
             <Text style={s.actionArrow}>→</Text>
           </TouchableOpacity>
@@ -42,7 +49,7 @@ export default function EmergencyAlertModal({ visible, onClose, onCallASHA, onCa
             <Text style={s.actionArrow}>→</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={s.ambulanceBtn}>
+          <TouchableOpacity style={s.ambulanceBtn} onPress={() => dial('108')}>
             <Text style={s.ambulanceTxt}>🚑  Call Ambulance (108)</Text>
           </TouchableOpacity>
 
@@ -65,7 +72,7 @@ export default function EmergencyAlertModal({ visible, onClose, onCallASHA, onCa
         <TouchableOpacity style={s.dismissBtn} onPress={onClose}>
           <Text style={s.dismissTxt}>I'm safe now — go back</Text>
         </TouchableOpacity>
-      </View>
+      </ScrollView>
     </View>
   );
 }
@@ -73,11 +80,12 @@ export default function EmergencyAlertModal({ visible, onClose, onCallASHA, onCa
 const s = StyleSheet.create({
   overlay:       { position:'absolute', top:0, left:0, right:0, bottom:0 },
   safe:          { flex:1, backgroundColor:'#1A0A0A' },
+  scroll:        { flexGrow:1 },
   alertBanner:   { backgroundColor: C.red, padding:24, alignItems:'center', gap:8 },
   alertEmoji:    { fontSize:44 },
   alertTitle:    { fontSize:26, fontWeight:'900', color: C.cardWhite },
   alertSub:      { fontSize:14, color:'#FFB3B3' },
-  body:          { flex:1, padding:20, gap:14 },
+  body:          { flexGrow:1, padding:20, gap:14 },
   warningCard:   { backgroundColor:'#3A1010', borderRadius:16, padding:16,
                    borderWidth:2, borderColor: C.red },
   warningTitle:  { fontSize:15, fontWeight:'800', color:'#FF8080', marginBottom:6 },

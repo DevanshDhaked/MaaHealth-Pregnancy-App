@@ -618,6 +618,9 @@ export default function App() {
     else nav('triage');
   };
 
+  // Always clear the alert on the way out, or it reopens on the next symptom check.
+  const leaveEmergency = (to) => { setEmergencyVisible(false); nav(to); };
+
   // Onboarding
   if (screen === 'welcome')      return <WelcomeScreen onNext={() => nav('language')} />;
   if (screen === 'language')     return <LanguageScreen onNext={() => nav('voiceIntro')} />;
@@ -647,18 +650,11 @@ export default function App() {
   if (screen === 'orderConfirmation') return <OrderConfirmationScreen cook={hiredCook} onDone={() => nav('home')} />;
 
   // Health
-  if (screen === 'symptom')
+  if (screen === 'symptom' || screen === 'voiceTriage')
     return (
       <>
         <SymptomScreen onBack={() => nav('home')} onVoiceTriage={() => nav('voiceTriage')} onResult={handleTriageResult} />
-        <EmergencyAlertModal visible={emergencyVisible} onClose={() => { setEmergencyVisible(false); nav('home'); }} onCallASHA={() => {}} onCallDoctor={() => nav('support')} />
-      </>
-    );
-  if (screen === 'voiceTriage')
-    return (
-      <>
-        <SymptomScreen onBack={() => nav('home')} onVoiceTriage={() => {}} onResult={handleTriageResult} />
-        <EmergencyAlertModal visible={emergencyVisible} onClose={() => { setEmergencyVisible(false); nav('home'); }} onCallASHA={() => {}} onCallDoctor={() => nav('support')} />
+        <EmergencyAlertModal visible={emergencyVisible} onClose={() => leaveEmergency('home')} onCallDoctor={() => leaveEmergency('support')} />
       </>
     );
   if (screen === 'triage')        return <TriageDietaryScreen onBack={() => nav('symptom')} onBookDoctor={() => nav('doctorBooking')} />;

@@ -31,6 +31,8 @@ if (fs.existsSync(jsDir)) {
     // Fix: assets/New_assets/... → ./assets/assets/New_assets/...
     // But we need to be careful not to break already-correct paths
     js = js.replace(/"assets\/New_assets\//g, '"./assets/assets/New_assets/');
+    // Pictures are requested from the domain root, but the site lives in a subfolder
+    js = js.replace(/"\/assets\//g, '"./assets/');
     
     fs.writeFileSync(jsPath, js);
     console.log(`✓ Patched ${jsFile}`);

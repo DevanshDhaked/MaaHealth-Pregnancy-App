@@ -61,7 +61,7 @@ export default function MealDetailScreen({ onBack, onNotifyCook, onDadiDoctor })
           <View style={s.questionBtns}>
             <TouchableOpacity style={[s.qBtn, kitchenStocked===false && s.qBtnNo]}
               onPress={() => { setKitchenStocked(false); }}>
-              <Text style={[s.qBtnTxt, kitchenStocked===false && s.qBtnTxtSelected]}>
+              <Text style={[s.qBtnTxt, kitchenStocked===false && s.qBtnTxtNo]}>
                 No — buy items
               </Text>
             </TouchableOpacity>
@@ -141,6 +141,7 @@ const s = StyleSheet.create({
   qBtnYes:      { backgroundColor: C.green, borderColor: C.green },
   qBtnNo:       { backgroundColor: C.softOrange, borderColor: C.orange },
   qBtnTxt:      { fontSize:13, fontWeight:'700', color: C.textMid },
+  qBtnTxtNo:    { color: C.textDark },
   qBtnTxtSelected: { color: C.cardWhite },
   dadiCard:     { backgroundColor: C.softGold, borderRadius:16, padding:16,
                   flexDirection:'row', alignItems:'center', gap:12, marginBottom:20 },

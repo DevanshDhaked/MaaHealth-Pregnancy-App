@@ -611,9 +611,12 @@ export default function App() {
   const [dadiVisible, setDadiVisible] = useState(false);
   const [emergencyVisible, setEmergencyVisible] = useState(false);
   const [hiredCook, setHiredCook] = useState(null);
-  const nav = setScreen;
+  const [prev, setPrev] = useState('home');
+  const [symptoms, setSymptoms] = useState([]);
+  const nav = (to) => { setPrev(screen); setScreen(to); };
 
-  const handleTriageResult = (type) => {
+  const handleTriageResult = (type, labels) => {
+    setSymptoms(labels);
     if (type === 'emergency') setEmergencyVisible(true);
     else nav('triage');
   };
@@ -643,7 +646,7 @@ export default function App() {
         <DadiVsDoctorModal visible={dadiVisible} onClose={() => setDadiVisible(false)} />
       </>
     );
-  if (screen === 'cookDelegation') return <CookDelegationScreen onBack={() => nav('mealDetail')} onDone={() => nav('home')} />;
+  if (screen === 'cookDelegation') return <CookDelegationScreen onBack={() => nav(prev)} onDone={() => nav('home')} />;
   if (screen === 'weeklyPlan')     return <WeeklyMealPlanScreen onBack={() => nav('home')} />;
   if (screen === 'sourcing')       return <LocalSourcingScreen onBack={() => nav('home')} onSelectCook={() => nav('selectCook')} />;
   if (screen === 'selectCook')   return <SelectCookScreen onBack={() => nav('sourcing')} onHire={(cook) => { setHiredCook(cook); nav('orderConfirmation'); }} />;
@@ -657,11 +660,11 @@ export default function App() {
         <EmergencyAlertModal visible={emergencyVisible} onClose={() => leaveEmergency('home')} onCallDoctor={() => leaveEmergency('support')} />
       </>
     );
-  if (screen === 'triage')        return <TriageDietaryScreen onBack={() => nav('symptom')} onBookDoctor={() => nav('doctorBooking')} />;
-  if (screen === 'doctorBooking') return <DoctorBookingScreen onBack={() => nav('support')} onBooked={() => nav('home')} />;
+  if (screen === 'triage')        return <TriageDietaryScreen symptoms={symptoms} onBack={() => nav('symptom')} onBookDoctor={() => nav('doctorBooking')} />;
+  if (screen === 'doctorBooking') return <DoctorBookingScreen onBack={() => nav(prev)} onBooked={() => nav('home')} />;
 
   // Scan
-  if (screen === 'scan') return <ScanFlowScreen onBack={() => nav('home')} onDone={() => nav('home')} />;
+  if (screen === 'scan') return <ScanFlowScreen onBack={() => nav(prev)} onDone={() => nav('home')} />;
 
   // Maintenance
   if (screen === 'weeklySurvey') return <WeeklySurveyScreen onBack={() => nav('home')} onDone={() => nav('home')} />;

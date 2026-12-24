@@ -9,7 +9,7 @@ const FIXES = [
   { title:"Today's lunch helps",    desc:'Palak Moong Dal has 12mg iron — exactly what you need.',  emoji:'🍲', urgent:false },
 ];
 
-export default function TriageDietaryScreen({ onBack, onBookDoctor, symptoms = ['dizziness','fatigue'] }) {
+export default function TriageDietaryScreen({ onBack, onBookDoctor, symptoms }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>

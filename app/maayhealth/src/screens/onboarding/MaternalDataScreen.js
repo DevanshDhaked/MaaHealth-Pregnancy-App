@@ -3,9 +3,9 @@ import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } fr
 import { C } from '../../theme/colors';
 
 const STAGES = [
-  { id:'t1', label:'1st Trimester', sub:'Weeks 1–12', emoji:'🌱' },
-  { id:'t2', label:'2nd Trimester', sub:'Weeks 13–26', emoji:'🌿' },
-  { id:'t3', label:'3rd Trimester', sub:'Weeks 27–40', emoji:'🌳' },
+  { id:'t1', label:'1st Trimester', sub:'Weeks 1–12',  from:1,  to:12, emoji:'🌱' },
+  { id:'t2', label:'2nd Trimester', sub:'Weeks 13–26', from:13, to:26, emoji:'🌿' },
+  { id:'t3', label:'3rd Trimester', sub:'Weeks 27–40', from:27, to:42, emoji:'🌳' },
 ];
 
 const CONDITIONS = [
@@ -17,9 +17,12 @@ const CONDITIONS = [
 ];
 
 export default function MaternalDataScreen({ onNext }) {
-  const [stage, setStage]   = useState('t3');
   const [week, setWeek]     = useState(32);
   const [conds, setConds]   = useState([]);
+
+  // Trimester follows the week, so the two can never contradict each other.
+  const stage = STAGES.find(st => week <= st.to).id;
+  const pickStage = st => setWeek(w => Math.min(st.to, Math.max(st.from, w)));
 
   const toggleCond = id => {
     if (id === 'none') { setConds(['none']); return; }
@@ -46,7 +49,7 @@ export default function MaternalDataScreen({ onNext }) {
             <TouchableOpacity
               key={st.id}
               style={[s.stageCard, stage === st.id && s.stageCardOn]}
-              onPress={() => setStage(st.id)}
+              onPress={() => pickStage(st)}
             >
               <Text style={s.stageEmoji}>{st.emoji}</Text>
               <Text style={[s.stageName, stage === st.id && s.stageNameOn]}>{st.label}</Text>

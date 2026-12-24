@@ -7,7 +7,10 @@ export default function AssignCookScreen({ onNext }) {
   const [phone,   setPhone]   = useState('');
   const [assigned, setAssigned] = useState(false);
 
-  const canSubmit = name.trim().length > 1 && phone.replace(/\D/g,'').length === 10;
+  const canSubmit = name.trim().length > 1 && phone.length === 10;
+
+  // Accept pasted numbers such as "+91 98765 43210".
+  const changePhone = t => setPhone(t.replace(/\D/g,'').replace(/^91(?=\d{10})/,'').slice(0,10));
 
   const handleAssign = () => {
     if (canSubmit) setAssigned(true);
@@ -74,9 +77,8 @@ export default function AssignCookScreen({ onNext }) {
                 placeholder="10-digit mobile number"
                 placeholderTextColor={C.textMuted}
                 keyboardType="phone-pad"
-                maxLength={10}
                 value={phone}
-                onChangeText={setPhone}
+                onChangeText={changePhone}
               />
             </View>
           </View>
@@ -95,7 +97,7 @@ export default function AssignCookScreen({ onNext }) {
       </View>
 
       <View style={s.footer}>
-        <TouchableOpacity style={[s.btn, !canSubmit && s.btnDisabled]} onPress={handleAssign}>
+        <TouchableOpacity style={[s.btn, !canSubmit && s.btnDisabled]} onPress={handleAssign} disabled={!canSubmit}>
           <Text style={s.btnTxt}>Assign Cook & Continue →</Text>
         </TouchableOpacity>
       </View>

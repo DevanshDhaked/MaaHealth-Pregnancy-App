@@ -22,7 +22,10 @@ export default function SymptomScreen({ onBack, onVoiceTriage, onResult }) {
 
   const isCritical = selected.some(s => ['bp','bleed'].includes(s)) || severity === 'severe';
 
-  const handleSubmit = () => onResult(isCritical ? 'emergency' : 'dietary');
+  const handleSubmit = () => onResult(
+    isCritical ? 'emergency' : 'dietary',
+    QUICK.filter(q => selected.includes(q.id)).map(q => q.label),
+  );
 
   return (
     <SafeAreaView style={s.safe}>

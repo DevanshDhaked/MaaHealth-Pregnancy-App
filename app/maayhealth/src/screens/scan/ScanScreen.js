@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
 
-function ScanCamera({ onCapture }) {
+function ScanCamera({ onCapture, onBack }) {
   return (
     <View style={cam.wrap}>
       <View style={cam.viewfinder}>
@@ -11,6 +11,7 @@ function ScanCamera({ onCapture }) {
         <Text style={cam.hint}>Point at your meal</Text>
       </View>
       <View style={cam.controls}>
+        <TouchableOpacity style={cam.back} onPress={onBack}><Text style={cam.backTxt}>←</Text></TouchableOpacity>
         <TouchableOpacity style={cam.btn} onPress={onCapture}>
           <View style={cam.shutterOuter}><View style={cam.shutterInner} /></View>
         </TouchableOpacity>
@@ -33,6 +34,8 @@ const cam = StyleSheet.create({
                   borderBottomWidth:3, borderRightWidth:3, borderColor:'#4ADE80', borderRadius:4 },
   hint:         { color:'rgba(255,255,255,0.5)', fontSize:14, fontWeight:'500' },
   controls:     { height:100, alignItems:'center', justifyContent:'center' },
+  back:         { position:'absolute', left:28, width:44, height:44, alignItems:'center', justifyContent:'center' },
+  backTxt:      { fontSize:24, color: C.cardWhite, fontWeight:'700' },
   btn:          { padding:8 },
   shutterOuter: { width:64, height:64, borderRadius:32, borderWidth:3, borderColor: C.cardWhite,
                   alignItems:'center', justifyContent:'center' },
@@ -212,7 +215,7 @@ const ss = StyleSheet.create({
 export default function ScanFlowScreen({ onBack, onDone }) {
   const [phase, setPhase] = useState('camera'); // camera | analysis | result | success
 
-  if (phase === 'camera') return <ScanCamera onCapture={() => setPhase('analysis')} />;
+  if (phase === 'camera') return <ScanCamera onBack={onBack} onCapture={() => setPhase('analysis')} />;
   if (phase === 'analysis') return <ScanAnalysis onDone={() => setPhase('result')} />;
   if (phase === 'result') return (
     <ScanResult onLog={() => setPhase('success')} onDiscard={() => setPhase('camera')} />

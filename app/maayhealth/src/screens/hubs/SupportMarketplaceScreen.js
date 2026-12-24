@@ -13,11 +13,12 @@ export default function SupportMarketplaceScreen({ onBack, onBook }) {
   const [filter, setFilter] = useState('all');
 
   const filters = [
-    { id:'all', label:'All' },
-    { id:'diet', label:'Dietician' },
-    { id:'gyno', label:'Gynae' },
-    { id:'free', label:'Free' },
+    { id:'all',  label:'All',       match: () => true },
+    { id:'diet', label:'Dietician', match: e => /Dietician|Nutritionist/.test(e.role) },
+    { id:'gyno', label:'Gynae',     match: e => e.role === 'Gynaecologist' },
+    { id:'free', label:'Free',      match: e => e.fee === 'Free' },
   ];
+  const experts = EXPERTS.filter(filters.find(f => f.id === filter).match);
 
   return (
     <SafeAreaView style={s.safe}>
@@ -44,8 +45,8 @@ export default function SupportMarketplaceScreen({ onBack, onBook }) {
           ))}
         </View>
 
-        {EXPERTS.map((e, i) => (
-          <View key={i} style={s.expertCard}>
+        {experts.map(e => (
+          <View key={e.name} style={s.expertCard}>
             <View style={s.expertTop}>
               <Text style={s.expertEmoji}>{e.emoji}</Text>
               <View style={s.expertInfo}>

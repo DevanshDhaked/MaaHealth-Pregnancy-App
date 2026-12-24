@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Linking } from 'react-native';
 import { C } from '../../theme/colors';
 
 const CARDS = [
@@ -29,6 +29,11 @@ const CARDS = [
 export default function DadiVsDoctorModal({ visible, onClose }) {
   const [idx, setIdx] = useState(0);
   const card = CARDS[idx];
+
+  const share = () => {
+    const msg = `Dadi says: ${card.belief}\n\nDoctor says: ${card.fact}\n— ${card.doctor}`;
+    Linking.openURL(`https://wa.me/?text=${encodeURIComponent(msg)}`).catch(() => {});
+  };
 
   if (!visible) return null;
 
@@ -76,7 +81,7 @@ export default function DadiVsDoctorModal({ visible, onClose }) {
             <Text style={s.factSource}>— {card.doctor}</Text>
           </View>
 
-          <TouchableOpacity style={s.shareBtn}>
+          <TouchableOpacity style={s.shareBtn} onPress={share}>
             <Text style={s.shareBtnTxt}>💬 Share with family via WhatsApp</Text>
           </TouchableOpacity>
 

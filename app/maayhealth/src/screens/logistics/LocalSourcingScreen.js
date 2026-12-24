@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const VENDORS = [
   { name:'Ramesh Vegetables', type:'Vegetable Vendor', dist:'0.4 km', rating:'4.8',
@@ -28,7 +29,7 @@ export default function LocalSourcingScreen({ onBack, onSelectCook }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Hyperlocal Sourcing</Text>
       </View>
 
@@ -49,7 +50,7 @@ export default function LocalSourcingScreen({ onBack, onSelectCook }) {
       {/* Tabs */}
       <View style={s.tabs}>
         {['vendors','cooks'].map(t => (
-          <TouchableOpacity key={t} style={[s.tab, tab===t && s.tabOn]} onPress={() => setTab(t)}>
+          <TouchableOpacity accessibilityRole="button" key={t} style={[s.tab, tab===t && s.tabOn]} onPress={() => setTab(t)}>
             <Text style={[s.tabTxt, tab===t && s.tabTxtOn]}>
               {t === 'vendors' ? '🛒 Vendors' : '👩‍🍳 Cooks'}
             </Text>
@@ -76,7 +77,7 @@ export default function LocalSourcingScreen({ onBack, onSelectCook }) {
         ))}
 
         {tab === 'cooks' && COOKS.map((cook, i) => (
-          <TouchableOpacity key={i} style={[s.card, cook.assigned && s.cardAssigned]}
+          <TouchableOpacity accessibilityRole="button" key={i} style={[s.card, cook.assigned && s.cardAssigned]}
             onPress={() => !cook.assigned && onSelectCook(cook)}>
             <Text style={s.cardEmoji}>{cook.emoji}</Text>
             <View style={s.cardInfo}>
@@ -88,7 +89,7 @@ export default function LocalSourcingScreen({ onBack, onSelectCook }) {
               <Text style={s.rating}>⭐ {cook.rating}</Text>
               {cook.assigned
                 ? <Text style={s.assignedTxt}>✓ Yours</Text>
-                : <TouchableOpacity style={s.hireBtn} onPress={() => onSelectCook(cook)}>
+                : <TouchableOpacity accessibilityRole="button" style={s.hireBtn} onPress={() => onSelectCook(cook)}>
                     <Text style={s.hireTxt}>Hire</Text>
                   </TouchableOpacity>
               }
@@ -104,7 +105,6 @@ export default function LocalSourcingScreen({ onBack, onSelectCook }) {
 const s = StyleSheet.create({
   safe:         { flex:1, backgroundColor: C.bg },
   header:       { flexDirection:'row', alignItems:'center', paddingHorizontal:20, paddingVertical:14, gap:12 },
-  backTxt:      { fontSize:24, color: C.green, fontWeight:'700' },
   title:        { flex:1, fontSize:20, fontWeight:'800', color: C.textDark },
   mapArea:      { height:150, marginHorizontal:20, marginBottom:12, position:'relative' },
   mapPlaceholder:{ flex:1, backgroundColor:'#D4EAD8', borderRadius:20, alignItems:'center',

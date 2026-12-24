@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 function ScanCamera({ onCapture, onBack }) {
   return (
@@ -11,8 +12,8 @@ function ScanCamera({ onCapture, onBack }) {
         <Text style={cam.hint}>Point at your meal</Text>
       </View>
       <View style={cam.controls}>
-        <TouchableOpacity style={cam.back} onPress={onBack}><Text style={cam.backTxt}>←</Text></TouchableOpacity>
-        <TouchableOpacity style={cam.btn} onPress={onCapture}>
+        <BackButton style={cam.back} color={C.cardWhite} onPress={onBack} />
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Take photo" style={cam.btn} onPress={onCapture}>
           <View style={cam.shutterOuter}><View style={cam.shutterInner} /></View>
         </TouchableOpacity>
       </View>
@@ -34,8 +35,7 @@ const cam = StyleSheet.create({
                   borderBottomWidth:3, borderRightWidth:3, borderColor:'#4ADE80', borderRadius:4 },
   hint:         { color:'rgba(255,255,255,0.5)', fontSize:14, fontWeight:'500' },
   controls:     { height:100, alignItems:'center', justifyContent:'center' },
-  back:         { position:'absolute', left:28, width:44, height:44, alignItems:'center', justifyContent:'center' },
-  backTxt:      { fontSize:24, color: C.cardWhite, fontWeight:'700' },
+  back:         { position:'absolute', left:38 },
   btn:          { padding:8 },
   shutterOuter: { width:64, height:64, borderRadius:32, borderWidth:3, borderColor: C.cardWhite,
                   alignItems:'center', justifyContent:'center' },
@@ -125,10 +125,10 @@ function ScanResult({ onLog, onDiscard }) {
             </View>
           ))}
         </View>
-        <TouchableOpacity style={sr.logBtn} onPress={onLog}>
+        <TouchableOpacity accessibilityRole="button" style={sr.logBtn} onPress={onLog}>
           <Text style={sr.logBtnTxt}>✓ Log this meal</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={sr.discardBtn} onPress={onDiscard}>
+        <TouchableOpacity accessibilityRole="button" style={sr.discardBtn} onPress={onDiscard}>
           <Text style={sr.discardTxt}>Discard & rescan</Text>
         </TouchableOpacity>
         <View style={{ height:32 }} />
@@ -149,7 +149,7 @@ const sr = StyleSheet.create({
                  gap:14, alignItems:'center', marginBottom:16 },
   dishEmoji:   { fontSize:44 },
   dishName:    { fontSize:18, fontWeight:'800', color: C.cardWhite },
-  dishSub:     { fontSize:11, color:'#A8D5BE', marginTop:3 },
+  dishSub:     { fontSize:11, color:'#C8EAD8', marginTop:3 },
   sectionLabel:{ fontSize:14, fontWeight:'800', color: C.textDark, marginBottom:10 },
   ingRow:      { backgroundColor: C.cardWhite, borderRadius:12, padding:12, marginBottom:8,
                  flexDirection:'row', justifyContent:'space-between' },
@@ -183,7 +183,7 @@ function ScanSuccess({ onDone }) {
         <Text style={ss.nudgeEmoji}>💡</Text>
         <Text style={ss.nudgeTxt}>Next goal: Add a calcium source at dinner — try curd or ragi.</Text>
       </View>
-      <TouchableOpacity style={ss.btn} onPress={onDone}>
+      <TouchableOpacity accessibilityRole="button" style={ss.btn} onPress={onDone}>
         <Text style={ss.btnTxt}>Back to Home</Text>
       </TouchableOpacity>
     </View>

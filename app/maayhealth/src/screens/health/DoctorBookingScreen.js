@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const DOCTORS = [
   { name:'Dr. Ananya Sharma', role:'Gynaecologist', exp:'12 yrs', rating:'4.9',
@@ -46,7 +47,7 @@ export default function DoctorBookingScreen({ onBack, onBooked }) {
             <Text style={s.reminderEmoji}>🔔</Text>
             <Text style={s.reminderTxt}>You'll get a reminder 30 minutes before your appointment.</Text>
           </View>
-          <TouchableOpacity style={s.doneBtn} onPress={onBooked}>
+          <TouchableOpacity accessibilityRole="button" style={s.doneBtn} onPress={onBooked}>
             <Text style={s.doneBtnTxt}>Back to Home</Text>
           </TouchableOpacity>
         </View>
@@ -57,7 +58,7 @@ export default function DoctorBookingScreen({ onBack, onBooked }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <View>
           <Text style={s.title}>Book a Consultation</Text>
           <Text style={s.sub}>Specialists in maternal health</Text>
@@ -97,7 +98,7 @@ export default function DoctorBookingScreen({ onBack, onBooked }) {
                 <Text style={s.slotLabel}>Choose a time slot</Text>
                 <View style={s.slotRow}>
                   {doc.slots.map((sl, si) => (
-                    <TouchableOpacity key={si}
+                    <TouchableOpacity key={si} role="radio" aria-checked={slot[i] === si}
                       style={[s.slotChip, slot[i] === si && s.slotChipOn]}
                       onPress={() => setSlot(prev => ({ ...prev, [i]: si }))}>
                       <Text style={[s.slotTxt, slot[i] === si && s.slotTxtOn]}>{sl}</Text>
@@ -109,7 +110,7 @@ export default function DoctorBookingScreen({ onBack, onBooked }) {
           </TouchableOpacity>
         ))}
 
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={[s.bookBtn, (selected === null || slot[selected] === undefined) && s.bookBtnDisabled]}
           disabled={selected === null || slot[selected] === undefined}
           onPress={handleBook}>
@@ -130,7 +131,6 @@ const s = StyleSheet.create({
   safe:           { flex:1, backgroundColor: C.bg },
   header:         { flexDirection:'row', alignItems:'center', paddingHorizontal:20,
                     paddingVertical:14, gap:12 },
-  backTxt:        { fontSize:24, color: C.green, fontWeight:'700' },
   title:          { fontSize:20, fontWeight:'800', color: C.textDark },
   sub:            { fontSize:12, color: C.textMuted },
   scroll:         { paddingHorizontal:20, paddingBottom:24 },

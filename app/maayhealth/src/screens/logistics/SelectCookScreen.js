@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const COOKS = [
   { name:'Sunita Devi',  dist:'0.6 km', rating:'4.7', specialty:'North Indian · Rajasthani',
@@ -20,7 +21,7 @@ export default function SelectCookScreen({ onBack, onHire }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <View>
           <Text style={s.title}>Hire a Cook</Text>
           <Text style={s.sub}>Trained in maternal nutrition recipes</Text>
@@ -35,7 +36,7 @@ export default function SelectCookScreen({ onBack, onHire }) {
         </View>
 
         {COOKS.map((cook, i) => (
-          <TouchableOpacity key={i}
+          <TouchableOpacity accessibilityRole="button" key={i}
             style={[s.cookCard, selected === i && s.cookCardOn]}
             onPress={() => setSelected(i)}
             activeOpacity={0.85}>
@@ -77,7 +78,7 @@ export default function SelectCookScreen({ onBack, onHire }) {
           </TouchableOpacity>
         ))}
 
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={[s.hireBtn, selected === null && s.hireBtnDisabled]}
           disabled={selected === null}
           onPress={() => onHire(COOKS[selected])}>
@@ -96,7 +97,6 @@ const s = StyleSheet.create({
   safe:           { flex:1, backgroundColor: C.bg },
   header:         { flexDirection:'row', alignItems:'center', paddingHorizontal:20,
                     paddingVertical:14, gap:12 },
-  backTxt:        { fontSize:24, color: C.green, fontWeight:'700' },
   title:          { fontSize:20, fontWeight:'800', color: C.textDark },
   sub:            { fontSize:12, color: C.textMuted },
   scroll:         { paddingHorizontal:20, paddingBottom:24 },

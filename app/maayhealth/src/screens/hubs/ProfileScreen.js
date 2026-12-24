@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const ROWS = [
   { icon:'🍽', label:'Cook Assigned',     value:'Laxmi · +91 98765 43210',  action:'Change' },
@@ -14,9 +15,7 @@ export default function ProfileScreen({ onBack, onLogout }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack} style={s.back}>
-          <Text style={s.backTxt}>←</Text>
-        </TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Profile</Text>
       </View>
 
@@ -56,14 +55,14 @@ export default function ProfileScreen({ onBack, onLogout }) {
                 <Text style={s.settingLabel}>{row.label}</Text>
                 <Text style={s.settingValue}>{row.value}</Text>
               </View>
-              <TouchableOpacity style={s.actionBtn}>
+              <TouchableOpacity accessibilityRole="button" accessibilityLabel={`${row.action} ${row.label}`} style={s.actionBtn}>
                 <Text style={s.actionTxt}>{row.action}</Text>
               </TouchableOpacity>
             </View>
           ))}
         </View>
 
-        <TouchableOpacity style={s.logoutBtn} onPress={onLogout}>
+        <TouchableOpacity accessibilityRole="button" style={s.logoutBtn} onPress={onLogout}>
           <Text style={s.logoutTxt}>Sign Out</Text>
         </TouchableOpacity>
 
@@ -77,8 +76,6 @@ const s = StyleSheet.create({
   safe:         { flex:1, backgroundColor: C.bg },
   header:       { flexDirection:'row', alignItems:'center', paddingHorizontal:20,
                   paddingVertical:14, gap:12 },
-  back:         { padding:4 },
-  backTxt:      { fontSize:24, color: C.green, fontWeight:'700' },
   title:        { flex:1, fontSize:20, fontWeight:'800', color: C.textDark },
   scroll:       { paddingHorizontal:20, paddingBottom:24 },
   avatarCard:   { backgroundColor: C.green, borderRadius:28, padding:24,
@@ -87,7 +84,7 @@ const s = StyleSheet.create({
                   alignItems:'center', justifyContent:'center' },
   avatarEmoji:  { fontSize:50 },
   name:         { fontSize:22, fontWeight:'900', color: C.cardWhite },
-  sub:          { fontSize:13, color:'#A8D5BE' },
+  sub:          { fontSize:13, color:'#C8EAD8' },
   weekBadge:    { backgroundColor:'rgba(255,255,255,0.2)', borderRadius:12,
                   paddingHorizontal:14, paddingVertical:6 },
   weekBadgeTxt: { fontSize:12, color: C.cardWhite, fontWeight:'600' },

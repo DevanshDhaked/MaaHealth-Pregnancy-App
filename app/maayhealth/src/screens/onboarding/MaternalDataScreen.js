@@ -48,6 +48,8 @@ export default function MaternalDataScreen({ onNext }) {
           {STAGES.map(st => (
             <TouchableOpacity
               key={st.id}
+              role="radio"
+              aria-checked={stage === st.id}
               style={[s.stageCard, stage === st.id && s.stageCardOn]}
               onPress={() => pickStage(st)}
             >
@@ -61,14 +63,14 @@ export default function MaternalDataScreen({ onNext }) {
         {/* Week slider row */}
         <Text style={s.sectionLabel}>Pregnancy week</Text>
         <View style={s.weekRow}>
-          <TouchableOpacity style={s.weekBtn} onPress={() => setWeek(w => Math.max(1, w-1))}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="One week less" style={s.weekBtn} onPress={() => setWeek(w => Math.max(1, w-1))}>
             <Text style={s.weekBtnTxt}>−</Text>
           </TouchableOpacity>
           <View style={s.weekDisplay}>
             <Text style={s.weekNum}>{week}</Text>
             <Text style={s.weekLbl}>weeks</Text>
           </View>
-          <TouchableOpacity style={s.weekBtn} onPress={() => setWeek(w => Math.min(42, w+1))}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="One week more" style={s.weekBtn} onPress={() => setWeek(w => Math.min(42, w+1))}>
             <Text style={s.weekBtnTxt}>+</Text>
           </TouchableOpacity>
         </View>
@@ -78,7 +80,7 @@ export default function MaternalDataScreen({ onNext }) {
         {CONDITIONS.map(c => {
           const on = conds.includes(c.id);
           return (
-            <TouchableOpacity key={c.id} style={[s.condRow, on && s.condRowOn]}
+            <TouchableOpacity key={c.id} role="checkbox" aria-checked={on} style={[s.condRow, on && s.condRowOn]}
               onPress={() => toggleCond(c.id)}>
               <Text style={s.condEmoji}>{c.emoji}</Text>
               <Text style={[s.condLabel, on && s.condLabelOn]}>{c.label}</Text>
@@ -91,7 +93,7 @@ export default function MaternalDataScreen({ onNext }) {
       </ScrollView>
 
       <View style={s.footer}>
-        <TouchableOpacity style={s.btn} onPress={onNext}>
+        <TouchableOpacity accessibilityRole="button" style={s.btn} onPress={onNext}>
           <Text style={s.btnTxt}>Continue →</Text>
         </TouchableOpacity>
       </View>

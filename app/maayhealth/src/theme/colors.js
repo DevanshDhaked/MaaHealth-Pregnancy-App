@@ -13,7 +13,7 @@ export const C = {
   redLight:     '#FDECEA',
   textDark:     '#22312A',
   textMid:      '#5A6E60',
-  textMuted:    '#8A9E90',
+  textMuted:    '#5D7063',
   white:        '#FFFFFF',
   divider:      '#EAE3D6',
   greenChip:    '#D6EDE0',

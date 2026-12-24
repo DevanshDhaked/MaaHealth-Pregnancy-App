@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const QUESTIONS = [
   {
@@ -44,7 +45,7 @@ export default function WeeklySurveyScreen({ onBack, onDone }) {
               <Text style={s.aiSub}>New meal plan available in your language by Sunday evening.</Text>
             </View>
           </View>
-          <TouchableOpacity style={s.btn} onPress={onDone}>
+          <TouchableOpacity accessibilityRole="button" style={s.btn} onPress={onDone}>
             <Text style={s.btnTxt}>Go to Home</Text>
           </TouchableOpacity>
         </View>
@@ -55,7 +56,7 @@ export default function WeeklySurveyScreen({ onBack, onDone }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <View>
           <Text style={s.title}>Weekly Check-in</Text>
           <Text style={s.sub}>4 quick questions · 2 minutes</Text>
@@ -75,7 +76,7 @@ export default function WeeklySurveyScreen({ onBack, onDone }) {
             <Text style={s.qText}>{q.q}</Text>
             <View style={s.optionsGrid}>
               {q.options.map((opt, ai) => (
-                <TouchableOpacity key={ai}
+                <TouchableOpacity accessibilityRole="button" key={ai}
                   style={[s.optBtn, answers[qi] === ai && s.optBtnOn]}
                   onPress={() => answer(qi, ai)}>
                   <Text style={[s.optTxt, answers[qi] === ai && s.optTxtOn]}>{opt}</Text>
@@ -85,7 +86,7 @@ export default function WeeklySurveyScreen({ onBack, onDone }) {
           </View>
         ))}
 
-        <TouchableOpacity style={[s.submitBtn, !allAnswered && s.submitDisabled]}
+        <TouchableOpacity accessibilityRole="button" style={[s.submitBtn, !allAnswered && s.submitDisabled]}
           onPress={handleSubmit} disabled={!allAnswered}>
           <Text style={s.submitTxt}>Submit & Update My Plan →</Text>
         </TouchableOpacity>
@@ -99,7 +100,6 @@ export default function WeeklySurveyScreen({ onBack, onDone }) {
 const s = StyleSheet.create({
   safe:         { flex:1, backgroundColor: C.bg },
   header:       { flexDirection:'row', alignItems:'center', paddingHorizontal:20, paddingVertical:14, gap:12 },
-  backTxt:      { fontSize:24, color: C.green, fontWeight:'700' },
   title:        { fontSize:20, fontWeight:'800', color: C.textDark },
   sub:          { fontSize:12, color: C.textMuted },
   scroll:       { paddingHorizontal:20, paddingBottom:24 },

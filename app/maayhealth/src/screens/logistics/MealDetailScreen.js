@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const INGREDIENTS = [
   { name:'Moong Dal',        qty:'250g', available:true  },
@@ -18,7 +19,7 @@ export default function MealDetailScreen({ onBack, onNotifyCook, onDadiDoctor })
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Today's Meal</Text>
       </View>
 
@@ -59,13 +60,13 @@ export default function MealDetailScreen({ onBack, onNotifyCook, onDadiDoctor })
           <Text style={s.questionTxt}>🔍 Is the kitchen stocked?</Text>
           <Text style={s.questionSub}>{missing.length} items need to be purchased</Text>
           <View style={s.questionBtns}>
-            <TouchableOpacity style={[s.qBtn, kitchenStocked===false && s.qBtnNo]}
+            <TouchableOpacity accessibilityRole="button" style={[s.qBtn, kitchenStocked===false && s.qBtnNo]}
               onPress={() => { setKitchenStocked(false); }}>
               <Text style={[s.qBtnTxt, kitchenStocked===false && s.qBtnTxtNo]}>
                 No — buy items
               </Text>
             </TouchableOpacity>
-            <TouchableOpacity style={[s.qBtn, kitchenStocked===true && s.qBtnYes]}
+            <TouchableOpacity accessibilityRole="button" style={[s.qBtn, kitchenStocked===true && s.qBtnYes]}
               onPress={() => { setKitchenStocked(true); onNotifyCook(); }}>
               <Text style={[s.qBtnTxt, kitchenStocked===true && s.qBtnTxtSelected]}>
                 Yes — notify cook
@@ -75,7 +76,7 @@ export default function MealDetailScreen({ onBack, onNotifyCook, onDadiDoctor })
         </View>
 
         {/* Dadi vs Doctor */}
-        <TouchableOpacity style={s.dadiCard} onPress={onDadiDoctor}>
+        <TouchableOpacity accessibilityRole="button" style={s.dadiCard} onPress={onDadiDoctor}>
           <Text style={s.dadiIcon}>🧓</Text>
           <View style={s.dadiInfo}>
             <Text style={s.dadiTitle}>Traditional belief?</Text>
@@ -110,7 +111,6 @@ export default function MealDetailScreen({ onBack, onNotifyCook, onDadiDoctor })
 const s = StyleSheet.create({
   safe:         { flex:1, backgroundColor: C.bg },
   header:       { flexDirection:'row', alignItems:'center', paddingHorizontal:20, paddingVertical:14, gap:12 },
-  backTxt:      { fontSize:24, color: C.green, fontWeight:'700' },
   title:        { fontSize:20, fontWeight:'800', color: C.textDark },
   scroll:       { paddingHorizontal:20, paddingBottom:24 },
   dishCard:     { backgroundColor: C.green, borderRadius:24, padding:20, flexDirection:'row',
@@ -118,7 +118,7 @@ const s = StyleSheet.create({
   dishEmoji:    { fontSize:54 },
   dishInfo:     { flex:1, gap:6 },
   dishName:     { fontSize:18, fontWeight:'800', color: C.cardWhite },
-  dishSub:      { fontSize:12, color:'#A8D5BE' },
+  dishSub:      { fontSize:12, color:'#C8EAD8' },
   nutriChips:   { flexDirection:'row', gap:6, flexWrap:'wrap' },
   nutriChip:    { borderRadius:8, paddingHorizontal:8, paddingVertical:3 },
   nutriChipTxt: { fontSize:10, fontWeight:'700' },

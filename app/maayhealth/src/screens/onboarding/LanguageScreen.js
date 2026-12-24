@@ -30,6 +30,8 @@ export default function LanguageScreen({ onNext }) {
           return (
             <TouchableOpacity
               key={lang.code}
+              role="radio"
+              aria-checked={on}
               style={[s.card, on && s.cardOn]}
               onPress={() => setSelected(lang.code)}
               activeOpacity={0.75}
@@ -44,7 +46,7 @@ export default function LanguageScreen({ onNext }) {
       </ScrollView>
 
       <View style={s.footer}>
-        <TouchableOpacity style={s.btn} onPress={onNext}>
+        <TouchableOpacity accessibilityRole="button" style={s.btn} onPress={onNext}>
           <Text style={s.btnTxt}>Continue →</Text>
         </TouchableOpacity>
       </View>

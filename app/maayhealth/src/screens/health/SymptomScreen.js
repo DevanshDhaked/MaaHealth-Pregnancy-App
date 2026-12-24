@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const QUICK = [
   { id:'dizzy',   label:'Dizziness',      emoji:'😵' },
@@ -30,14 +31,14 @@ export default function SymptomScreen({ onBack, onVoiceTriage, onResult }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Symptom Checker</Text>
       </View>
 
       <ScrollView contentContainerStyle={s.scroll} showsVerticalScrollIndicator={false}>
 
         {/* Voice entry */}
-        <TouchableOpacity style={s.voiceCard} onPress={onVoiceTriage}>
+        <TouchableOpacity accessibilityRole="button" style={s.voiceCard} onPress={onVoiceTriage}>
           <View style={s.voiceFab}><Text style={s.voiceFabTxt}>🎤</Text></View>
           <View style={s.voiceInfo}>
             <Text style={s.voiceTitle}>Speak your symptoms</Text>
@@ -56,7 +57,7 @@ export default function SymptomScreen({ onBack, onVoiceTriage, onResult }) {
             const on = selected.includes(sym.id);
             const isCrit = ['bp','bleed'].includes(sym.id);
             return (
-              <TouchableOpacity key={sym.id}
+              <TouchableOpacity key={sym.id} role="checkbox" aria-checked={on}
                 style={[s.symCard, on && s.symCardOn, on && isCrit && s.symCardCrit]}
                 onPress={() => toggle(sym.id)}>
                 <Text style={s.symEmoji}>{sym.emoji}</Text>
@@ -73,7 +74,7 @@ export default function SymptomScreen({ onBack, onVoiceTriage, onResult }) {
             <Text style={s.severityTitle}>How severe do you feel?</Text>
             <View style={s.severityRow}>
               {['mild','moderate','severe'].map(sev => (
-                <TouchableOpacity key={sev} style={[s.sevBtn, severity===sev && s.sevBtnOn(sev)]}
+                <TouchableOpacity key={sev} role="radio" aria-checked={severity===sev} style={[s.sevBtn, severity===sev && s.sevBtnOn(sev)]}
                   onPress={() => setSeverity(sev)}>
                   <Text style={[s.sevTxt, severity===sev && s.sevTxtOn]}>{sev}</Text>
                 </TouchableOpacity>
@@ -83,7 +84,7 @@ export default function SymptomScreen({ onBack, onVoiceTriage, onResult }) {
         )}
 
         {selected.length > 0 && (
-          <TouchableOpacity style={[s.submitBtn, isCritical && s.submitBtnCrit]} onPress={handleSubmit}>
+          <TouchableOpacity accessibilityRole="button" style={[s.submitBtn, isCritical && s.submitBtnCrit]} onPress={handleSubmit}>
             <Text style={s.submitTxt}>
               {isCritical ? '🚨 Get Emergency Guidance' : '✓ Check Symptoms'}
             </Text>
@@ -99,7 +100,6 @@ export default function SymptomScreen({ onBack, onVoiceTriage, onResult }) {
 const s = StyleSheet.create({
   safe:          { flex:1, backgroundColor: C.bg },
   header:        { flexDirection:'row', alignItems:'center', paddingHorizontal:20, paddingVertical:14, gap:12 },
-  backTxt:       { fontSize:24, color: C.green, fontWeight:'700' },
   title:         { fontSize:20, fontWeight:'800', color: C.textDark },
   scroll:        { paddingHorizontal:20, paddingBottom:24 },
   voiceCard:     { backgroundColor: C.green, borderRadius:20, padding:18,
@@ -109,7 +109,7 @@ const s = StyleSheet.create({
   voiceFabTxt:   { fontSize:26 },
   voiceInfo:     { flex:1 },
   voiceTitle:    { fontSize:15, fontWeight:'800', color: C.cardWhite, marginBottom:3 },
-  voiceSub:      { fontSize:12, color:'#A8D5BE' },
+  voiceSub:      { fontSize:12, color:'#C8EAD8' },
   orRow:         { flexDirection:'row', alignItems:'center', gap:10, marginBottom:20 },
   line:          { flex:1, height:1, backgroundColor: C.divider },
   orTxt:         { fontSize:12, color: C.textMuted },

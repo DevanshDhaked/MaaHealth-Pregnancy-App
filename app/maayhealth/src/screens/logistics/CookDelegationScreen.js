@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const STEPS = [
   { id:'extract', label:'AI extracting ingredients',   icon:'🤖', done:false },
@@ -40,7 +41,7 @@ export default function CookDelegationScreen({ onBack, onDone }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Cook Helper</Text>
       </View>
 
@@ -83,7 +84,7 @@ export default function CookDelegationScreen({ onBack, onDone }) {
               <Text style={s.waTime}>Delivered 8:02 AM ✓✓</Text>
             </View>
 
-            <TouchableOpacity style={s.btn} onPress={onDone}>
+            <TouchableOpacity accessibilityRole="button" style={s.btn} onPress={onDone}>
               <Text style={s.btnTxt}>Back to Home</Text>
             </TouchableOpacity>
           </>
@@ -96,7 +97,6 @@ export default function CookDelegationScreen({ onBack, onDone }) {
 const s = StyleSheet.create({
   safe:          { flex:1, backgroundColor: C.bg },
   header:        { flexDirection:'row', alignItems:'center', paddingHorizontal:20, paddingVertical:14, gap:12 },
-  backTxt:       { fontSize:24, color: C.green, fontWeight:'700' },
   title:         { fontSize:20, fontWeight:'800', color: C.textDark },
   body:          { paddingHorizontal:20, paddingTop:20, paddingBottom:32 },
   processingTitle:{ fontSize:18, fontWeight:'800', color: C.textDark, marginBottom:24 },
@@ -117,7 +117,7 @@ const s = StyleSheet.create({
                    gap:8, marginBottom:20 },
   notifiedIcon:  { fontSize:44 },
   notifiedTitle: { fontSize:22, fontWeight:'900', color: C.cardWhite, letterSpacing:1 },
-  notifiedSub:   { fontSize:13, color:'#A8D5BE' },
+  notifiedSub:   { fontSize:13, color:'#C8EAD8' },
   waCard:        { backgroundColor: C.cardWhite, borderRadius:20, padding:16, marginBottom:20,
                    shadowColor:'#000', shadowOpacity:0.05, shadowRadius:8, elevation:2 },
   waHeader:      { flexDirection:'row', alignItems:'center', gap:8, marginBottom:12 },

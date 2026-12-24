@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 import { weekPlan } from '../../data/meals';
 
 const DAYS = ['MON','TUE','WED','THU','FRI','SAT','SUN'];
@@ -13,16 +14,16 @@ export default function WeeklyMealPlanScreen({ onBack }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Weekly Meal Plan</Text>
-        <TouchableOpacity style={s.editBtn}><Text style={s.editTxt}>Edit</Text></TouchableOpacity>
+        <TouchableOpacity accessibilityRole="button" style={s.editBtn}><Text style={s.editTxt}>Edit</Text></TouchableOpacity>
       </View>
 
       {/* Day selector */}
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.dayScroll}
         contentContainerStyle={s.dayRow}>
         {DAYS.map((d, i) => (
-          <TouchableOpacity key={d} style={[s.dayPill, activeDay===d && s.dayPillOn]}
+          <TouchableOpacity accessibilityRole="button" key={d} style={[s.dayPill, activeDay===d && s.dayPillOn]}
             onPress={() => setActiveDay(d)}>
             <Text style={[s.dayTxt, activeDay===d && s.dayTxtOn]}>{d}</Text>
           </TouchableOpacity>
@@ -51,7 +52,7 @@ export default function WeeklyMealPlanScreen({ onBack }) {
                   <Text style={s.stat}>🌿 Folate {meal.folate}µg</Text>
                 </View>
               </View>
-              <TouchableOpacity style={s.swapBtn}>
+              <TouchableOpacity accessibilityRole="button" style={s.swapBtn}>
                 <Text style={s.swapTxt}>↺</Text>
               </TouchableOpacity>
             </View>
@@ -76,7 +77,6 @@ const s = StyleSheet.create({
   safe:       { flex:1, backgroundColor: C.bg },
   header:     { flexDirection:'row', alignItems:'center', paddingHorizontal:20,
                 paddingVertical:14, gap:12 },
-  backTxt:    { fontSize:24, color: C.green, fontWeight:'700' },
   title:      { flex:1, fontSize:20, fontWeight:'800', color: C.textDark },
   editBtn:    { backgroundColor: C.softGreen, borderRadius:10, paddingHorizontal:12, paddingVertical:6 },
   editTxt:    { fontSize:12, color: C.green, fontWeight:'700' },
@@ -103,7 +103,7 @@ const s = StyleSheet.create({
                 alignItems:'center', justifyContent:'center' },
   swapTxt:    { fontSize:18, color: C.green, fontWeight:'700' },
   totalCard:  { backgroundColor: C.green, borderRadius:20, padding:20, alignItems:'center', gap:4 },
-  totalLabel: { fontSize:12, color:'#A8D5BE', fontWeight:'700' },
+  totalLabel: { fontSize:12, color:'#C8EAD8', fontWeight:'700' },
   totalKcal:  { fontSize:32, fontWeight:'900', color: C.cardWhite },
-  totalSub:   { fontSize:12, color:'#A8D5BE' },
+  totalSub:   { fontSize:12, color:'#C8EAD8' },
 });

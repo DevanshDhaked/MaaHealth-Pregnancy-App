@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const EXPERTS = [
   { name:'Dr. Ananya Sharma', role:'Gynaecologist',       exp:'12 yrs', rating:'4.9', fee:'₹300',  avail:'Today 5PM', emoji:'👩‍⚕️', badge:'Expert Validated' },
@@ -23,9 +24,7 @@ export default function SupportMarketplaceScreen({ onBack, onBook }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack} style={s.back}>
-          <Text style={s.backTxt}>←</Text>
-        </TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Support & Consult</Text>
       </View>
 
@@ -38,7 +37,7 @@ export default function SupportMarketplaceScreen({ onBack, onBook }) {
 
         <View style={s.filterRow}>
           {filters.map(f => (
-            <TouchableOpacity key={f.id} style={[s.filterChip, filter===f.id && s.filterChipOn]}
+            <TouchableOpacity key={f.id} role="radio" aria-checked={filter===f.id} style={[s.filterChip, filter===f.id && s.filterChipOn]}
               onPress={() => setFilter(f.id)}>
               <Text style={[s.filterTxt, filter===f.id && s.filterTxtOn]}>{f.label}</Text>
             </TouchableOpacity>
@@ -68,7 +67,7 @@ export default function SupportMarketplaceScreen({ onBack, onBook }) {
               <View style={s.availChip}>
                 <Text style={s.availTxt}>🟢 {e.avail}</Text>
               </View>
-              <TouchableOpacity style={s.bookBtn} onPress={onBook}>
+              <TouchableOpacity accessibilityRole="button" style={s.bookBtn} onPress={onBook}>
                 <Text style={s.bookBtnTxt}>Book · {e.fee}</Text>
               </TouchableOpacity>
             </View>
@@ -85,13 +84,11 @@ const s = StyleSheet.create({
   safe:        { flex:1, backgroundColor: C.bg },
   header:      { flexDirection:'row', alignItems:'center', paddingHorizontal:20,
                  paddingVertical:14, gap:12 },
-  back:        { padding:4 },
-  backTxt:     { fontSize:24, color: C.green, fontWeight:'700' },
   title:       { flex:1, fontSize:20, fontWeight:'800', color: C.textDark },
   scroll:      { paddingHorizontal:20, paddingBottom:24 },
   heroCard:    { backgroundColor: C.green, borderRadius:24, padding:20, marginBottom:16 },
   heroTitle:   { fontSize:20, fontWeight:'800', color: C.cardWhite, marginBottom:4 },
-  heroSub:     { fontSize:13, color:'#A8D5BE', lineHeight:19 },
+  heroSub:     { fontSize:13, color:'#C8EAD8', lineHeight:19 },
   filterRow:   { flexDirection:'row', gap:8, marginBottom:16, flexWrap:'wrap' },
   filterChip:  { borderRadius:20, paddingHorizontal:14, paddingVertical:8,
                  backgroundColor: C.cardWhite, borderWidth:1.5, borderColor: C.divider },

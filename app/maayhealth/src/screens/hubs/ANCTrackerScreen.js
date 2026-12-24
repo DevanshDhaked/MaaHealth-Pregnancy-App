@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const APPOINTMENTS = [
   { date:'24 May 2025', label:'Routine ANC Check',    done:false, daysLeft:18, icon:'🏥' },
@@ -28,9 +29,7 @@ export default function ANCTrackerScreen({ onBack }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack} style={s.back}>
-          <Text style={s.backTxt}>←</Text>
-        </TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>ANC Tracker</Text>
         <View style={s.badge}><Text style={s.badgeTxt}>Week 32</Text></View>
       </View>
@@ -107,8 +106,6 @@ const s = StyleSheet.create({
   safe:         { flex:1, backgroundColor: C.bg },
   header:       { flexDirection:'row', alignItems:'center', paddingHorizontal:20,
                   paddingVertical:14, gap:12 },
-  back:         { padding:4 },
-  backTxt:      { fontSize:24, color: C.green, fontWeight:'700' },
   title:        { flex:1, fontSize:20, fontWeight:'800', color: C.textDark },
   badge:        { backgroundColor: C.softGreen, borderRadius:10, paddingHorizontal:10, paddingVertical:4 },
   badgeTxt:     { fontSize:12, color: C.green, fontWeight:'700' },
@@ -116,7 +113,7 @@ const s = StyleSheet.create({
   nextCard:     { backgroundColor: C.green, borderRadius:24, padding:20, flexDirection:'row',
                   alignItems:'center', justifyContent:'space-between', marginBottom:20 },
   nextLeft:     { gap:6 },
-  nextLabel:    { fontSize:10, color:'#A8D5BE', fontWeight:'700', letterSpacing:0.8 },
+  nextLabel:    { fontSize:10, color:'#C8EAD8', fontWeight:'700', letterSpacing:0.8 },
   nextDate:     { fontSize:22, fontWeight:'900', color: C.cardWhite },
   nextName:     { fontSize:13, color:'#C8EAD8' },
   countdownPill:{ backgroundColor:'rgba(255,255,255,0.2)', borderRadius:10,

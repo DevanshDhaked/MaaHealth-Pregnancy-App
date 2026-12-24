@@ -29,7 +29,7 @@ export default function WelcomeScreen({ onNext }) {
       </ScrollView>
 
       <View style={s.footer}>
-        <TouchableOpacity style={s.btn} onPress={onNext}>
+        <TouchableOpacity accessibilityRole="button" style={s.btn} onPress={onNext}>
           <Text style={s.btnTxt}>Get Started →</Text>
         </TouchableOpacity>
         <Text style={s.hint}>Takes 2 minutes to set up</Text>

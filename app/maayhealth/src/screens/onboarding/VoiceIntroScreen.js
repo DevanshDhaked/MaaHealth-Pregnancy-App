@@ -27,7 +27,7 @@ export default function VoiceIntroScreen({ onNext }) {
           <View style={[s.ring3, listening && s.ringActive]} />
           <View style={[s.ring2, listening && s.ringActive]} />
           <View style={[s.ring1, listening && s.ringActive]} />
-          <TouchableOpacity style={[s.fab, listening && s.fabOn]} onPress={toggleListen}>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel={listening ? 'Stop listening' : 'Start speaking'} style={[s.fab, listening && s.fabOn]} onPress={toggleListen}>
             <Text style={s.fabIcon}>{listening ? '⏹' : '🎤'}</Text>
           </TouchableOpacity>
         </View>
@@ -52,10 +52,10 @@ export default function VoiceIntroScreen({ onNext }) {
       </ScrollView>
 
       <View style={s.footer}>
-        <TouchableOpacity style={s.btnOutline} onPress={onNext}>
+        <TouchableOpacity accessibilityRole="button" style={s.btnOutline} onPress={onNext}>
           <Text style={s.btnOutlineTxt}>Skip voice, fill manually →</Text>
         </TouchableOpacity>
-        <TouchableOpacity style={s.btn} onPress={onNext}>
+        <TouchableOpacity accessibilityRole="button" style={s.btn} onPress={onNext}>
           <Text style={s.btnTxt}>Continue →</Text>
         </TouchableOpacity>
       </View>

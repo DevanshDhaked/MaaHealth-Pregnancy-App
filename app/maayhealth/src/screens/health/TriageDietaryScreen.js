@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const FIXES = [
   { title:'Drink water now',        desc:'Dehydration causes dizziness. Drink 2 glasses slowly.',   emoji:'💧', urgent:true },
@@ -13,7 +14,7 @@ export default function TriageDietaryScreen({ onBack, onBookDoctor, symptoms }) 
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack}><Text style={s.backTxt}>←</Text></TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Triage Result</Text>
       </View>
 
@@ -63,7 +64,7 @@ export default function TriageDietaryScreen({ onBack, onBookDoctor, symptoms }) 
         </View>
 
         {/* Book doctor option */}
-        <TouchableOpacity style={s.doctorBtn} onPress={onBookDoctor}>
+        <TouchableOpacity accessibilityRole="button" style={s.doctorBtn} onPress={onBookDoctor}>
           <Text style={s.doctorBtnTxt}>Still concerned? Book a Consultation →</Text>
         </TouchableOpacity>
 
@@ -76,14 +77,13 @@ export default function TriageDietaryScreen({ onBack, onBookDoctor, symptoms }) 
 const s = StyleSheet.create({
   safe:        { flex:1, backgroundColor: C.bg },
   header:      { flexDirection:'row', alignItems:'center', paddingHorizontal:20, paddingVertical:14, gap:12 },
-  backTxt:     { fontSize:24, color: C.green, fontWeight:'700' },
   title:       { fontSize:20, fontWeight:'800', color: C.textDark },
   scroll:      { paddingHorizontal:20, paddingBottom:24 },
   resultCard:  { backgroundColor: C.green, borderRadius:24, padding:24, alignItems:'center',
                  gap:8, marginBottom:16 },
   resultEmoji: { fontSize:44 },
   resultTitle: { fontSize:22, fontWeight:'900', color: C.cardWhite },
-  resultSub:   { fontSize:13, color:'#A8D5BE', textAlign:'center', lineHeight:19 },
+  resultSub:   { fontSize:13, color:'#C8EAD8', textAlign:'center', lineHeight:19 },
   resultChips: { flexDirection:'row', gap:8, flexWrap:'wrap', justifyContent:'center', marginTop:4 },
   symChip:     { backgroundColor:'rgba(255,255,255,0.2)', borderRadius:10, paddingHorizontal:12, paddingVertical:4 },
   symChipTxt:  { fontSize:11, color: C.cardWhite, fontWeight:'600', textTransform:'capitalize' },

@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
+import BackButton from '../../components/BackButton';
 
 const NUTRIENTS = [
   { key:'iron',    label:'Iron',    unit:'mg', goal:27,  today:19, color:'#E07878', emoji:'🩸' },
@@ -56,11 +57,9 @@ export default function NutritionTrackerScreen({ onBack, onScan }) {
   return (
     <SafeAreaView style={s.safe}>
       <View style={s.header}>
-        <TouchableOpacity onPress={onBack} style={s.back}>
-          <Text style={s.backTxt}>←</Text>
-        </TouchableOpacity>
+        <BackButton onPress={onBack} />
         <Text style={s.title}>Nutrition Tracker</Text>
-        <TouchableOpacity style={s.scanBtn} onPress={onScan}>
+        <TouchableOpacity accessibilityRole="button" style={s.scanBtn} onPress={onScan}>
           <Text style={s.scanTxt}>📷 Scan</Text>
         </TouchableOpacity>
       </View>
@@ -68,7 +67,7 @@ export default function NutritionTrackerScreen({ onBack, onScan }) {
       {/* Tabs */}
       <View style={s.tabs}>
         {['today','weekly'].map(tab => (
-          <TouchableOpacity key={tab} style={[s.tab, activeTab===tab && s.tabOn]}
+          <TouchableOpacity key={tab} role="tab" aria-selected={activeTab===tab} style={[s.tab, activeTab===tab && s.tabOn]}
             onPress={() => setActiveTab(tab)}>
             <Text style={[s.tabTxt, activeTab===tab && s.tabTxtOn]}>
               {tab === 'today' ? "Today's Log" : 'Weekly Trends'}
@@ -113,7 +112,7 @@ export default function NutritionTrackerScreen({ onBack, onScan }) {
               <Text style={s.mealKcal}>{meal.kcal} kcal</Text>
             </View>
             {!meal.logged && (
-              <TouchableOpacity style={s.logBtn} onPress={onScan}>
+              <TouchableOpacity accessibilityRole="button" style={s.logBtn} onPress={onScan}>
                 <Text style={s.logBtnTxt}>+ Log</Text>
               </TouchableOpacity>
             )}
@@ -131,8 +130,6 @@ const s = StyleSheet.create({
   safe:        { flex:1, backgroundColor: C.bg },
   header:      { flexDirection:'row', alignItems:'center', paddingHorizontal:20,
                  paddingVertical:14, gap:12 },
-  back:        { padding:4 },
-  backTxt:     { fontSize:24, color: C.green, fontWeight:'700' },
   title:       { flex:1, fontSize:20, fontWeight:'800', color: C.textDark },
   scanBtn:     { backgroundColor: C.softGreen, borderRadius:10, paddingHorizontal:12, paddingVertical:6 },
   scanTxt:     { fontSize:12, color: C.green, fontWeight:'700' },
@@ -147,15 +144,15 @@ const s = StyleSheet.create({
   kcalCard:    { backgroundColor: C.green, borderRadius:24, padding:20, flexDirection:'row',
                  justifyContent:'space-between', alignItems:'center', marginBottom:20 },
   kcalLeft:    { flex:1 },
-  kcalLabel:   { fontSize:10, color:'#A8D5BE', fontWeight:'700', letterSpacing:0.8, marginBottom:4 },
+  kcalLabel:   { fontSize:10, color:'#C8EAD8', fontWeight:'700', letterSpacing:0.8, marginBottom:4 },
   kcalNum:     { fontSize:36, fontWeight:'900', color: C.cardWhite },
-  kcalGoal:    { fontSize:12, color:'#A8D5BE', marginBottom:10 },
+  kcalGoal:    { fontSize:12, color:'#C8EAD8', marginBottom:10 },
   kcalBar:     { height:6, backgroundColor:'rgba(255,255,255,0.2)', borderRadius:3, overflow:'hidden' },
   kcalFill:    { height:'100%', backgroundColor: C.cardWhite, borderRadius:3 },
   kcalRight:   { alignItems:'center', gap:4 },
   kcalEmoji:   { fontSize:30 },
   kcalRemaining:{ fontSize:22, fontWeight:'900', color: C.cardWhite },
-  kcalRemainingLbl: { fontSize:11, color:'#A8D5BE' },
+  kcalRemainingLbl: { fontSize:11, color:'#C8EAD8' },
   sectionTitle:{ fontSize:15, fontWeight:'800', color: C.textDark, marginBottom:12 },
   nutriCard:   { backgroundColor: C.cardWhite, borderRadius:20, padding:18, marginBottom:20,
                  shadowColor:'#000', shadowOpacity:0.05, shadowRadius:8, elevation:2 },

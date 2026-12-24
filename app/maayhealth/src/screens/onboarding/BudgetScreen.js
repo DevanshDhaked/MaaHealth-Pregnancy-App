@@ -32,14 +32,14 @@ export default function BudgetScreen({ onNext }) {
 
         {/* Manual nudge */}
         <View style={s.nudgeRow}>
-          <TouchableOpacity style={s.nudgeBtn} onPress={() => nudge(-1)}>
+          <TouchableOpacity accessibilityRole="button" style={s.nudgeBtn} onPress={() => nudge(-1)}>
             <Text style={s.nudgeTxt}>− ₹100</Text>
           </TouchableOpacity>
           <View style={s.track}>
             <View style={[s.fill, { width: `${pct * 100}%` }]} />
             <View style={[s.thumb, { left: `${pct * 96}%` }]} />
           </View>
-          <TouchableOpacity style={s.nudgeBtn} onPress={() => nudge(1)}>
+          <TouchableOpacity accessibilityRole="button" style={s.nudgeBtn} onPress={() => nudge(1)}>
             <Text style={s.nudgeTxt}>+ ₹100</Text>
           </TouchableOpacity>
         </View>
@@ -53,7 +53,7 @@ export default function BudgetScreen({ onNext }) {
         <Text style={s.presetLabel}>Quick select</Text>
         <View style={s.presets}>
           {PRESETS.map(p => (
-            <TouchableOpacity key={p} style={[s.chip, budget === p && s.chipOn]}
+            <TouchableOpacity key={p} role="radio" aria-checked={budget === p} style={[s.chip, budget === p && s.chipOn]}
               onPress={() => setBudget(p)}>
               <Text style={[s.chipTxt, budget === p && s.chipTxtOn]}>₹{p}</Text>
             </TouchableOpacity>
@@ -70,7 +70,7 @@ export default function BudgetScreen({ onNext }) {
       </ScrollView>
 
       <View style={s.footer}>
-        <TouchableOpacity style={s.btn} onPress={onNext}>
+        <TouchableOpacity accessibilityRole="button" style={s.btn} onPress={onNext}>
           <Text style={s.btnTxt}>Continue →</Text>
         </TouchableOpacity>
       </View>

@@ -15,7 +15,7 @@ export default function EmergencyAlertModal({ visible, onClose, onCallDoctor }) 
   return (
     <View style={s.overlay}>
       <ScrollView style={s.safe} contentContainerStyle={s.scroll}>
-        <View style={s.alertBanner}>
+        <View style={s.alertBanner} accessibilityRole="alert">
           <Text style={s.alertEmoji}>🚨</Text>
           <Text style={s.alertTitle}>Emergency Alert</Text>
           <Text style={s.alertSub}>Critical symptom detected — act now</Text>
@@ -31,7 +31,7 @@ export default function EmergencyAlertModal({ visible, onClose, onCallDoctor }) 
 
           <Text style={s.actLabel}>IMMEDIATE ACTIONS</Text>
 
-          <TouchableOpacity style={s.actionCard} onPress={() => dial(ASHA_NUMBER)}>
+          <TouchableOpacity accessibilityRole="button" style={s.actionCard} onPress={() => dial(ASHA_NUMBER)}>
             <View style={s.actionIcon}><Text style={s.actionIconTxt}>📞</Text></View>
             <View style={s.actionInfo}>
               <Text style={s.actionTitle}>Call ASHA Worker</Text>
@@ -40,7 +40,7 @@ export default function EmergencyAlertModal({ visible, onClose, onCallDoctor }) 
             <Text style={s.actionArrow}>→</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={[s.actionCard, s.actionCardGold]} onPress={onCallDoctor}>
+          <TouchableOpacity accessibilityRole="button" style={[s.actionCard, s.actionCardGold]} onPress={onCallDoctor}>
             <View style={[s.actionIcon, s.actionIconGold]}><Text style={s.actionIconTxt}>🏥</Text></View>
             <View style={s.actionInfo}>
               <Text style={s.actionTitle}>Call Doctor</Text>
@@ -49,7 +49,7 @@ export default function EmergencyAlertModal({ visible, onClose, onCallDoctor }) 
             <Text style={s.actionArrow}>→</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity style={s.ambulanceBtn} onPress={() => dial('108')}>
+          <TouchableOpacity accessibilityRole="button" style={s.ambulanceBtn} onPress={() => dial('108')}>
             <Text style={s.ambulanceTxt}>🚑  Call Ambulance (108)</Text>
           </TouchableOpacity>
 
@@ -69,7 +69,7 @@ export default function EmergencyAlertModal({ visible, onClose, onCallDoctor }) 
           </View>
         </View>
 
-        <TouchableOpacity style={s.dismissBtn} onPress={onClose}>
+        <TouchableOpacity accessibilityRole="button" style={s.dismissBtn} onPress={onClose}>
           <Text style={s.dismissTxt}>I'm safe now — go back</Text>
         </TouchableOpacity>
       </ScrollView>

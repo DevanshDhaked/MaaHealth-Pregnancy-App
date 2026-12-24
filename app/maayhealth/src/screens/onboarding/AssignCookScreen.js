@@ -36,7 +36,7 @@ export default function AssignCookScreen({ onNext }) {
               </Text>
             </View>
           </View>
-          <TouchableOpacity style={s.btn} onPress={onNext}>
+          <TouchableOpacity accessibilityRole="button" style={s.btn} onPress={onNext}>
             <Text style={s.btnTxt}>Go to Home →</Text>
           </TouchableOpacity>
         </View>
@@ -62,6 +62,7 @@ export default function AssignCookScreen({ onNext }) {
             <Text style={s.fieldLabel}>Cook's name</Text>
             <TextInput
               style={s.input}
+              accessibilityLabel="Cook's name"
               placeholder="e.g. Laxmi"
               placeholderTextColor={C.textMuted}
               value={name}
@@ -74,6 +75,7 @@ export default function AssignCookScreen({ onNext }) {
               <View style={s.countryCode}><Text style={s.countryTxt}>🇮🇳 +91</Text></View>
               <TextInput
                 style={[s.input, s.phoneInput]}
+                accessibilityLabel="WhatsApp number"
                 placeholder="10-digit mobile number"
                 placeholderTextColor={C.textMuted}
                 keyboardType="phone-pad"
@@ -91,13 +93,13 @@ export default function AssignCookScreen({ onNext }) {
           </Text>
         </View>
 
-        <TouchableOpacity style={s.skipLink} onPress={onNext}>
+        <TouchableOpacity accessibilityRole="button" style={s.skipLink} onPress={onNext}>
           <Text style={s.skipTxt}>I'll add a cook later →</Text>
         </TouchableOpacity>
       </ScrollView>
 
       <View style={s.footer}>
-        <TouchableOpacity style={[s.btn, !canSubmit && s.btnDisabled]} onPress={handleAssign} disabled={!canSubmit}>
+        <TouchableOpacity accessibilityRole="button" style={[s.btn, !canSubmit && s.btnDisabled]} onPress={handleAssign} disabled={!canSubmit}>
           <Text style={s.btnTxt}>Assign Cook & Continue →</Text>
         </TouchableOpacity>
       </View>

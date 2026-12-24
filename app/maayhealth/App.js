@@ -21,7 +21,7 @@ const C = {
   peach:       '#FAE8D5',
   text:        '#1C2B22',
   textMid:     '#4A5E50',
-  textMuted:   '#7A8F80',
+  textMuted:   '#5D7063',
   textFaint:   '#B5C4B8',
   border:      '#F0E8DA',
   divider:     '#E8DFD0',
@@ -55,7 +55,7 @@ function HomeScreen({ navigate }) {
           <Text style={h.brandText}>MaaHealth</Text>
         </View>
 
-        <TouchableOpacity style={h.bell} activeOpacity={0.7}>
+        <TouchableOpacity accessibilityRole="button" accessibilityLabel="Notifications" style={h.bell} activeOpacity={0.7}>
           <Text style={{ fontSize: 20 }}>🔔</Text>
           <View style={h.bellDot} />
         </TouchableOpacity>
@@ -116,7 +116,7 @@ function HomeScreen({ navigate }) {
             { title: 'Meal Scan & Nutrition', desc: 'Scan meals, analyze regional foods, track nutrition.', bg: '#EDF6F0', img: require('./assets/New_assets/MealScan.webp'), accent: C.green, screen: 'scan', plate: '#D4EDE0' },
             { title: 'Cook Helper', desc: "Today's meal plan & notify cook instantly.", bg: '#FDF2E8', img: require('./assets/New_assets/CookHelper.webp'), accent: C.orange, screen: 'cookDelegation', plate: '#F5DDD0' },
           ].map((c, i) => (
-            <TouchableOpacity key={i} style={[h.featureCard, { backgroundColor: c.bg }]} onPress={() => c.screen && navigate(c.screen)} activeOpacity={0.85}>
+            <TouchableOpacity accessibilityRole="button" key={i} style={[h.featureCard, { backgroundColor: c.bg }]} onPress={() => c.screen && navigate(c.screen)} activeOpacity={0.85}>
               <View style={[h.featurePlate, { backgroundColor: c.plate }]}>
                 <Img source={c.img} style={h.featureImg} fallback={['🩺','📋','📷','👨‍🍳'][i]} />
               </View>
@@ -130,7 +130,7 @@ function HomeScreen({ navigate }) {
         </View>
 
         {/* ── Today's Meal ── */}
-        <TouchableOpacity style={h.mealCard} onPress={() => navigate('mealDetail')} activeOpacity={0.9}>
+        <TouchableOpacity accessibilityRole="button" style={h.mealCard} onPress={() => navigate('mealDetail')} activeOpacity={0.9}>
           <View style={h.mealMain}>
             <Img source={require('./assets/New_assets/Mealphoto.webp')} style={h.mealPhoto} fallback="🍛" />
             <View style={{ marginLeft: 14, flex: 1 }}>
@@ -193,14 +193,14 @@ function HomeScreen({ navigate }) {
           );
           if (tab.center) {
             return (
-              <TouchableOpacity key={tab.id} style={h.navCenterBtn} onPress={() => navigate(tab.screen)}>
+              <TouchableOpacity accessibilityRole="button" key={tab.id} style={h.navCenterBtn} onPress={() => navigate(tab.screen)}>
                 <View style={h.navCenterCircle}>{navIcon}</View>
                 <Text style={h.navCenterLabel}>{tab.label}</Text>
               </TouchableOpacity>
             );
           }
           return (
-            <TouchableOpacity key={tab.id} style={h.navItem} onPress={() => tab.screen && navigate(tab.screen)}>
+            <TouchableOpacity accessibilityRole="button" key={tab.id} style={h.navItem} onPress={() => tab.screen && navigate(tab.screen)}>
               {navIcon}
               <Text style={[h.navLabel, tab.active && { color: C.green, fontWeight: '700' }]}>{tab.label}</Text>
               {tab.active && <View style={{ width: 4, height: 4, borderRadius: 2, backgroundColor: C.green, marginTop: 2 }} />}

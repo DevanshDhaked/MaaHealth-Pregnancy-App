@@ -94,7 +94,7 @@ export default function OrderConfirmationScreen({ cook, onDone }) {
           ))}
         </View>
 
-        <TouchableOpacity style={s.doneBtn} onPress={onDone}>
+        <TouchableOpacity accessibilityRole="button" style={s.doneBtn} onPress={onDone}>
           <Text style={s.doneBtnTxt}>Back to Home</Text>
         </TouchableOpacity>
 
@@ -111,7 +111,7 @@ const s = StyleSheet.create({
                     gap:10, marginBottom:20 },
   heroEmoji:      { fontSize:56 },
   heroTitle:      { fontSize:26, fontWeight:'900', color: C.cardWhite },
-  heroSub:        { fontSize:13, color:'#A8D5BE', textAlign:'center' },
+  heroSub:        { fontSize:13, color:'#C8EAD8', textAlign:'center' },
   cookCard:       { backgroundColor: C.cardWhite, borderRadius:18, padding:16, flexDirection:'row',
                     alignItems:'center', gap:12, marginBottom:24,
                     shadowColor:'#000', shadowOpacity:0.05, shadowRadius:8, elevation:2 },

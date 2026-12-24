@@ -42,13 +42,13 @@ export default function DadiVsDoctorModal({ visible, onClose }) {
       <View style={s.wrap}>
         <View style={s.header}>
           <Text style={s.headerTitle}>🧓 Dadi vs. Doctor</Text>
-          <TouchableOpacity onPress={onClose}><Text style={s.close}>✕</Text></TouchableOpacity>
+          <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" style={s.closeBtn} onPress={onClose}><Text style={s.close}>✕</Text></TouchableOpacity>
         </View>
         <Text style={s.headerSub}>Traditional belief meets clinical advice</Text>
 
         <View style={s.dots}>
           {CARDS.map((_,i) => (
-            <TouchableOpacity key={i} onPress={() => setIdx(i)}>
+            <TouchableOpacity accessibilityRole="button" key={i} accessibilityLabel={`Card ${i + 1} of ${CARDS.length}`} onPress={() => setIdx(i)}>
               <View style={[s.dot, i===idx && s.dotOn]} />
             </TouchableOpacity>
           ))}
@@ -81,15 +81,15 @@ export default function DadiVsDoctorModal({ visible, onClose }) {
             <Text style={s.factSource}>— {card.doctor}</Text>
           </View>
 
-          <TouchableOpacity style={s.shareBtn} onPress={share}>
+          <TouchableOpacity accessibilityRole="button" style={s.shareBtn} onPress={share}>
             <Text style={s.shareBtnTxt}>💬 Share with family via WhatsApp</Text>
           </TouchableOpacity>
 
           <View style={s.navRow}>
-            <TouchableOpacity style={s.navBtn} onPress={() => setIdx(i => Math.max(0, i-1))} disabled={idx === 0}>
+            <TouchableOpacity accessibilityRole="button" style={s.navBtn} onPress={() => setIdx(i => Math.max(0, i-1))} disabled={idx === 0}>
               <Text style={[s.navTxt, idx===0 && s.navDisabled]}>← Previous</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={s.navBtn} onPress={() => setIdx(i => Math.min(CARDS.length-1, i+1))} disabled={idx === CARDS.length-1}>
+            <TouchableOpacity accessibilityRole="button" style={s.navBtn} onPress={() => setIdx(i => Math.min(CARDS.length-1, i+1))} disabled={idx === CARDS.length-1}>
               <Text style={[s.navTxt, idx===CARDS.length-1 && s.navDisabled]}>Next →</Text>
             </TouchableOpacity>
           </View>
@@ -107,6 +107,7 @@ const s = StyleSheet.create({
   header:      { flexDirection:'row', alignItems:'center', justifyContent:'space-between',
                  paddingHorizontal:20, paddingTop:20, paddingBottom:4 },
   headerTitle: { fontSize:20, fontWeight:'900', color: C.textDark },
+  closeBtn:    { minWidth:44, minHeight:44, margin:-8, alignItems:'center', justifyContent:'center' },
   close:       { fontSize:20, color: C.textMuted, padding:4 },
   headerSub:   { fontSize:13, color: C.textMuted, paddingHorizontal:20, marginBottom:16 },
   dots:        { flexDirection:'row', gap:8, paddingHorizontal:20, marginBottom:8 },

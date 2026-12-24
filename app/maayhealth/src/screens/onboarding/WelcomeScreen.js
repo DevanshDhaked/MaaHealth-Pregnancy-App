@@ -1,10 +1,10 @@
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
 
 export default function WelcomeScreen({ onNext }) {
   return (
     <SafeAreaView style={s.safe}>
-      <View style={s.body}>
+      <ScrollView contentContainerStyle={s.body}>
         <View style={s.logoWrap}>
           <Text style={s.leaf}>🌿</Text>
           <Text style={s.brand}>MaaHealth</Text>
@@ -26,7 +26,7 @@ export default function WelcomeScreen({ onNext }) {
             Personalised meal plans, symptom guidance, and a cook who cares — all in your language.
           </Text>
         </View>
-      </View>
+      </ScrollView>
 
       <View style={s.footer}>
         <TouchableOpacity style={s.btn} onPress={onNext}>
@@ -40,12 +40,12 @@ export default function WelcomeScreen({ onNext }) {
 
 const s = StyleSheet.create({
   safe:            { flex: 1, backgroundColor: C.bg },
-  body:            { flex: 1, alignItems: 'center', justifyContent: 'space-evenly', paddingHorizontal: 24 },
+  body:            { flexGrow: 1, gap: 16, alignItems: 'center', justifyContent: 'space-evenly', paddingHorizontal: 24 },
   logoWrap:        { alignItems: 'center', gap: 6 },
   leaf:            { fontSize: 36 },
   brand:           { fontSize: 28, fontWeight: '900', color: C.green, letterSpacing: 0.5 },
   tagline:         { fontSize: 13, color: C.textMuted },
-  illustrationWrap:{ alignItems: 'center', position: 'relative' },
+  illustrationWrap:{ alignSelf: 'stretch', alignItems: 'center', marginBottom: 12, position: 'relative' },
   circle:          { width: 200, height: 200, borderRadius: 100, backgroundColor: C.softGold,
                      alignItems: 'center', justifyContent: 'center' },
   illustrationEmoji: { fontSize: 100 },

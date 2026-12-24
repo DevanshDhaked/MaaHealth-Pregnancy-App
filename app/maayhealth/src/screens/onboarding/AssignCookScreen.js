@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, TextInput } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView, TextInput } from 'react-native';
 import { C } from '../../theme/colors';
 
 export default function AssignCookScreen({ onNext }) {
@@ -50,7 +50,7 @@ export default function AssignCookScreen({ onNext }) {
         {[1,2,3,4].map(i => <View key={i} style={[s.pip, s.pipOn]} />)}
       </View>
 
-      <View style={s.body}>
+      <ScrollView contentContainerStyle={s.body} keyboardShouldPersistTaps="handled">
         <Text style={s.step}>Step 4 of 4</Text>
         <Text style={s.title}>Assign your cook</Text>
         <Text style={s.sub}>
@@ -94,7 +94,7 @@ export default function AssignCookScreen({ onNext }) {
         <TouchableOpacity style={s.skipLink} onPress={onNext}>
           <Text style={s.skipTxt}>I'll add a cook later →</Text>
         </TouchableOpacity>
-      </View>
+      </ScrollView>
 
       <View style={s.footer}>
         <TouchableOpacity style={[s.btn, !canSubmit && s.btnDisabled]} onPress={handleAssign} disabled={!canSubmit}>
@@ -110,7 +110,7 @@ const s = StyleSheet.create({
   progressRow:   { flexDirection:'row', gap:8, paddingHorizontal:24, paddingTop:16, paddingBottom:8 },
   pip:           { flex:1, height:4, borderRadius:2, backgroundColor: C.divider },
   pipOn:         { backgroundColor: C.green },
-  body:          { flex:1, paddingHorizontal:24, paddingTop:12 },
+  body:          { flexGrow:1, paddingBottom:16, paddingHorizontal:24, paddingTop:12 },
   step:          { fontSize:12, color: C.textMuted, fontWeight:'600', marginBottom:6 },
   title:         { fontSize:22, fontWeight:'800', color: C.textDark, marginBottom:6 },
   sub:           { fontSize:13, color: C.textMid, marginBottom:24 },
@@ -124,7 +124,7 @@ const s = StyleSheet.create({
   countryCode:   { backgroundColor: C.bg, borderRadius:12, paddingHorizontal:12, paddingVertical:12,
                    borderWidth:1, borderColor: C.divider, justifyContent:'center' },
   countryTxt:    { fontSize:14, color: C.textDark, fontWeight:'600' },
-  phoneInput:    { flex:1 },
+  phoneInput:    { flex:1, minWidth:0 },
   infoCard:      { flexDirection:'row', gap:10, backgroundColor:'#E8F5FF',
                    borderRadius:14, padding:14, alignItems:'flex-start', marginBottom:16 },
   infoIcon:      { fontSize:18 },
@@ -132,7 +132,7 @@ const s = StyleSheet.create({
   skipLink:      { alignSelf:'center' },
   skipTxt:       { fontSize:13, color: C.textMuted, textDecorationLine:'underline' },
   footer:        { paddingHorizontal:24, paddingBottom:36 },
-  btn:           { backgroundColor: C.green, borderRadius:16, paddingVertical:16, alignItems:'center' },
+  btn:           { alignSelf:'stretch', backgroundColor: C.green, borderRadius:16, paddingVertical:16, alignItems:'center' },
   btnDisabled:   { opacity:0.4 },
   btnTxt:        { color: C.cardWhite, fontSize:16, fontWeight:'800' },
   successBody:   { flex:1, alignItems:'center', justifyContent:'center', paddingHorizontal:28, gap:20 },

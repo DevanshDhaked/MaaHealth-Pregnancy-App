@@ -104,7 +104,7 @@ function ScanResult({ onLog, onDiscard }) {
       <ScrollView contentContainerStyle={sr.scroll}>
         <View style={sr.dishCard}>
           <Text style={sr.dishEmoji}>🍛</Text>
-          <View>
+          <View style={{ flex:1 }}>
             <Text style={sr.dishName}>{result.dish}</Text>
             <Text style={sr.dishSub}>AI Identified · Regional recipe matched</Text>
           </View>

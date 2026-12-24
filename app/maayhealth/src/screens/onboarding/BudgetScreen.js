@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
 
 const MIN = 500, MAX = 3000, DEFAULT = 1500;
@@ -8,7 +8,6 @@ const PRESETS = [500, 1000, 1500, 2000, 2500, 3000];
 export default function BudgetScreen({ onNext }) {
   const [budget, setBudget] = useState(DEFAULT);
 
-  const steps = Math.round((MAX - MIN) / 100);
   const pct   = (budget - MIN) / (MAX - MIN);
 
   const nudge = (dir) => setBudget(b => Math.min(MAX, Math.max(MIN, b + dir * 100)));
@@ -19,7 +18,7 @@ export default function BudgetScreen({ onNext }) {
         {[1,2,3,4].map(i => <View key={i} style={[s.pip, i <= 3 && s.pipOn]} />)}
       </View>
 
-      <View style={s.body}>
+      <ScrollView contentContainerStyle={s.body}>
         <Text style={s.step}>Step 3 of 4</Text>
         <Text style={s.title}>Weekly food budget</Text>
         <Text style={s.sub}>We'll build your meal plan around this. You can change it anytime.</Text>
@@ -68,7 +67,7 @@ export default function BudgetScreen({ onNext }) {
             ₹1,500/week covers 3 iron-rich meals daily for a 3rd trimester mother in most Indian cities.
           </Text>
         </View>
-      </View>
+      </ScrollView>
 
       <View style={s.footer}>
         <TouchableOpacity style={s.btn} onPress={onNext}>
@@ -84,7 +83,7 @@ const s = StyleSheet.create({
   progressRow: { flexDirection:'row', gap:8, paddingHorizontal:24, paddingTop:16, paddingBottom:8 },
   pip:         { flex:1, height:4, borderRadius:2, backgroundColor: C.divider },
   pipOn:       { backgroundColor: C.green },
-  body:        { flex:1, paddingHorizontal:24, paddingTop:12 },
+  body:        { flexGrow:1, paddingBottom:16, paddingHorizontal:24, paddingTop:12 },
   step:        { fontSize:12, color: C.textMuted, fontWeight:'600', marginBottom:6 },
   title:       { fontSize:22, fontWeight:'800', color: C.textDark, marginBottom:6 },
   sub:         { fontSize:13, color: C.textMid, marginBottom:28 },

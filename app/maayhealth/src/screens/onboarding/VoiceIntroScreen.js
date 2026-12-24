@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, Animated } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
 
 export default function VoiceIntroScreen({ onNext }) {
@@ -15,7 +15,7 @@ export default function VoiceIntroScreen({ onNext }) {
         ))}
       </View>
 
-      <View style={s.body}>
+      <ScrollView contentContainerStyle={s.body}>
         <Text style={s.step}>Step 1 of 4</Text>
         <Text style={s.title}>Tell us about yourself</Text>
         <Text style={s.sub}>
@@ -49,7 +49,7 @@ export default function VoiceIntroScreen({ onNext }) {
           <Text style={s.orTxt}>or type instead</Text>
           <View style={s.line} />
         </View>
-      </View>
+      </ScrollView>
 
       <View style={s.footer}>
         <TouchableOpacity style={s.btnOutline} onPress={onNext}>
@@ -68,7 +68,7 @@ const s = StyleSheet.create({
   progressRow:{ flexDirection:'row', gap: 8, paddingHorizontal: 24, paddingTop: 16, paddingBottom: 8 },
   pip:        { flex: 1, height: 4, borderRadius: 2, backgroundColor: C.divider },
   pipOn:      { backgroundColor: C.green },
-  body:       { flex: 1, alignItems: 'center', paddingHorizontal: 24, paddingTop: 16 },
+  body:       { flexGrow: 1, paddingBottom: 16, alignItems: 'center', paddingHorizontal: 24, paddingTop: 16 },
   step:       { fontSize: 12, color: C.textMuted, fontWeight: '600', marginBottom: 8 },
   title:      { fontSize: 24, fontWeight: '800', color: C.textDark, textAlign: 'center', marginBottom: 10 },
   sub:        { fontSize: 14, color: C.textMid, textAlign: 'center', lineHeight: 21, marginBottom: 40 },

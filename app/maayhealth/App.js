@@ -1,15 +1,13 @@
 import { useState } from 'react';
 import {
   View, Text, TouchableOpacity, StyleSheet,
-  StatusBar, Platform, Dimensions, ScrollView,
+  StatusBar, Platform, ScrollView,
   Image,
 } from 'react-native';
 
 // ─── Theme (warm palette matching screenshot) ─────────────────────────────────
-const { width: SW } = Dimensions.get('window');
 const PAD = 18;
 const GAP = 12;
-const CARD_W = (SW - PAD * 2 - GAP) / 2;
 
 const C = {
   bg:          '#FDF8F0',     // warm cream page bg
@@ -96,7 +94,7 @@ function HomeScreen({ navigate }) {
             </View>
           </View>
 
-          <View style={[h.summaryCard, { marginLeft: GAP }]}>
+          <View style={h.summaryCard}>
             <View style={[h.summBadge, { backgroundColor: C.greenLight }]}>
               <Img source={require('./assets/New_assets/App_logo.webp')} style={h.summBadgeImg} fallback="🌿" />
             </View>
@@ -133,7 +131,7 @@ function HomeScreen({ navigate }) {
 
         {/* ── Today's Meal ── */}
         <TouchableOpacity style={h.mealCard} onPress={() => navigate('mealDetail')} activeOpacity={0.9}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', flex: 1 }}>
+          <View style={h.mealMain}>
             <Img source={require('./assets/New_assets/Mealphoto.webp')} style={h.mealPhoto} fallback="🍛" />
             <View style={{ marginLeft: 14, flex: 1 }}>
               <Text style={h.mealLabel}>TODAY'S MEAL</Text>
@@ -144,7 +142,7 @@ function HomeScreen({ navigate }) {
             </View>
           </View>
 
-          <View style={{ flexDirection: 'row', gap: 14, marginLeft: 12 }}>
+          <View style={h.mealNutrients}>
             {[
               { label: 'Iron', value: '28mg', icon: '🌿', color: '#5A8A5A' },
               { label: 'Protein', value: '68g', icon: '💪', color: '#D4874A' },
@@ -159,9 +157,8 @@ function HomeScreen({ navigate }) {
                 </View>
               </View>
             ))}
+            <Text style={{ fontSize: 20, color: C.textFaint, alignSelf: 'center', marginLeft: -8 }}>›</Text>
           </View>
-
-          <Text style={{ fontSize: 20, color: C.textFaint, marginLeft: 6 }}>›</Text>
         </TouchableOpacity>
 
       </ScrollView>
@@ -325,11 +322,14 @@ const h = StyleSheet.create({
   // Summary
   summaryRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',   // stacks on very narrow phones
+    gap: GAP,
     marginHorizontal: PAD,
     marginTop: 16,
   },
   summaryCard: {
     flex: 1,
+    minWidth: 150,
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: C.card,
@@ -395,7 +395,8 @@ const h = StyleSheet.create({
     marginTop: 16,
   },
   featureCard: {
-    width: CARD_W,
+    flexBasis: '45%',   // two per row at any width, follows window resizes
+    flexGrow: 1,
     borderRadius: 22,
     padding: 14,
     paddingBottom: 12,
@@ -455,6 +456,8 @@ const h = StyleSheet.create({
   // Meal Card
   mealCard: {
     flexDirection: 'row',
+    flexWrap: 'wrap',   // nutrients drop below the name when there is no room
+    gap: 12,
     alignItems: 'center',
     backgroundColor: C.card,
     borderRadius: 22,
@@ -468,6 +471,16 @@ const h = StyleSheet.create({
     elevation: 3,
     borderWidth: 1,
     borderColor: C.border,
+  },
+  mealMain: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexGrow: 1,
+    flexBasis: 150,
+  },
+  mealNutrients: {
+    flexDirection: 'row',
+    gap: 14,
   },
   mealPhoto: {
     width: 64,

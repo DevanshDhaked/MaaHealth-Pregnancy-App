@@ -39,7 +39,7 @@ export default function SymptomScreen({ onBack, onVoiceTriage, onResult }) {
         {/* Voice entry */}
         <TouchableOpacity style={s.voiceCard} onPress={onVoiceTriage}>
           <View style={s.voiceFab}><Text style={s.voiceFabTxt}>🎤</Text></View>
-          <View>
+          <View style={s.voiceInfo}>
             <Text style={s.voiceTitle}>Speak your symptoms</Text>
             <Text style={s.voiceSub}>e.g. "I feel dizzy and have a headache"</Text>
           </View>
@@ -107,6 +107,7 @@ const s = StyleSheet.create({
   voiceFab:      { width:52, height:52, borderRadius:26, backgroundColor:'rgba(255,255,255,0.2)',
                    alignItems:'center', justifyContent:'center' },
   voiceFabTxt:   { fontSize:26 },
+  voiceInfo:     { flex:1 },
   voiceTitle:    { fontSize:15, fontWeight:'800', color: C.cardWhite, marginBottom:3 },
   voiceSub:      { fontSize:12, color:'#A8D5BE' },
   orRow:         { flexDirection:'row', alignItems:'center', gap:10, marginBottom:20 },

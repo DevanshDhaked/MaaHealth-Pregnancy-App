@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, Animated } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
 
 const STEPS = [
@@ -44,7 +44,7 @@ export default function CookDelegationScreen({ onBack, onDone }) {
         <Text style={s.title}>Cook Helper</Text>
       </View>
 
-      <View style={s.body}>
+      <ScrollView contentContainerStyle={s.body}>
         {!notified ? (
           <>
             <Text style={s.processingTitle}>Notifying your cook…</Text>
@@ -88,7 +88,7 @@ export default function CookDelegationScreen({ onBack, onDone }) {
             </TouchableOpacity>
           </>
         )}
-      </View>
+      </ScrollView>
     </SafeAreaView>
   );
 }
@@ -98,7 +98,7 @@ const s = StyleSheet.create({
   header:        { flexDirection:'row', alignItems:'center', paddingHorizontal:20, paddingVertical:14, gap:12 },
   backTxt:       { fontSize:24, color: C.green, fontWeight:'700' },
   title:         { fontSize:20, fontWeight:'800', color: C.textDark },
-  body:          { flex:1, paddingHorizontal:20, paddingTop:20 },
+  body:          { paddingHorizontal:20, paddingTop:20, paddingBottom:32 },
   processingTitle:{ fontSize:18, fontWeight:'800', color: C.textDark, marginBottom:24 },
   stepsCard:     { backgroundColor: C.cardWhite, borderRadius:20, padding:20, gap:0,
                    shadowColor:'#000', shadowOpacity:0.05, shadowRadius:8, elevation:2 },

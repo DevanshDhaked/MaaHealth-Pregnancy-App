@@ -42,19 +42,3 @@ export const weekPlan = {
     dinner: { name: 'Vegetable Dalma + Roti', desc: 'Odia classic', kcal: 370, iron: 7, folate: 13, protein: 12 },
   },
 };
-
-export const nutritionGoals = {
-  iron: 100,
-  folate: 100,
-  protein: 100,
-  calcium: 100,
-  calories: 2400,
-};
-
-export const todayNutrition = {
-  iron: 68,
-  folate: 82,
-  protein: 55,
-  calcium: 45,
-  calories: 1340,
-};

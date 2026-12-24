@@ -20,27 +20,3 @@ export const C = {
   greenChipTxt: '#2C6040',
   cardShadow:   '#C8BCA8',
 };
-
-// Legacy alias so existing screens that import { colors } still work
-export const colors = {
-  primary:       C.green,
-  primaryLight:  '#2A8A74',
-  primaryDark:   C.greenDeep,
-  gold:          C.gold,
-  goldLight:     '#F0C96A',
-  cream:         C.bg,
-  peach:         C.softOrange,
-  white:         C.white,
-  offWhite:      '#F5F5F0',
-  red:           C.red,
-  redLight:      C.redLight,
-  text:          C.textDark,
-  textSecondary: C.textMid,
-  textMuted:     C.textMuted,
-  border:        C.divider,
-  success:       C.green,
-  successLight:  C.softGreen,
-  warning:       C.orange,
-  warningLight:  C.softOrange,
-  aiDark:        '#0D2B23',
-};

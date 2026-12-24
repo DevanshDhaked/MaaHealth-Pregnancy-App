@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Linking, Alert } from 'react-native';
 import { C } from '../../theme/colors';
 
@@ -7,9 +7,11 @@ const dial = (number) =>
   Linking.openURL(`tel:${number.replace(/ /g, '')}`)
     .catch(() => Alert.alert('Could not open the phone app', `Please dial ${number}`));
 
-const ASHA_NUMBER = '+91 94830 12345';
-
 export default function EmergencyAlertModal({ visible, onClose, onCallDoctor }) {
+  // Prototype: there is no real ASHA number, so the call is only shown on screen.
+  const [callingASHA, setCallingASHA] = useState(false);
+  useEffect(() => { setCallingASHA(false); }, [visible]);
+
   if (!visible) return null;
 
   return (
@@ -31,11 +33,13 @@ export default function EmergencyAlertModal({ visible, onClose, onCallDoctor }) 
 
           <Text style={s.actLabel}>IMMEDIATE ACTIONS</Text>
 
-          <TouchableOpacity accessibilityRole="button" style={s.actionCard} onPress={() => dial(ASHA_NUMBER)}>
+          <TouchableOpacity accessibilityRole="button" style={s.actionCard} onPress={() => setCallingASHA(true)}>
             <View style={s.actionIcon}><Text style={s.actionIconTxt}>📞</Text></View>
             <View style={s.actionInfo}>
-              <Text style={s.actionTitle}>Call ASHA Worker</Text>
-              <Text style={s.actionSub}>Your local ASHA: Kavitha · {ASHA_NUMBER}</Text>
+              <Text style={s.actionTitle}>{callingASHA ? 'Calling ASHA Worker…' : 'Call ASHA Worker'}</Text>
+              <Text style={s.actionSub} accessibilityLiveRegion="polite">
+                {callingASHA ? 'Demo number: no real call is being made' : 'Your local ASHA: Kavitha · Demo number'}
+              </Text>
             </View>
             <Text style={s.actionArrow}>→</Text>
           </TouchableOpacity>

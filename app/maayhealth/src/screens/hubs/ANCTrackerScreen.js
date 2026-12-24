@@ -2,11 +2,12 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
 import BackButton from '../../components/BackButton';
+import { NEXT_VISIT, DAYS_TO_VISIT, BLOOD_TEST, ULTRASOUND } from '../../demoDates';
 
 const APPOINTMENTS = [
-  { date:'24 May 2025', label:'Routine ANC Check',    done:false, daysLeft:18, icon:'🏥' },
-  { date:'10 Apr 2025', label:'Blood Test (CBC)',      done:true,  icon:'🩸' },
-  { date:'22 Mar 2025', label:'Ultrasound – 28 weeks', done:true, icon:'🔊' },
+  { date:NEXT_VISIT, label:'Routine ANC Check',    done:false, daysLeft:DAYS_TO_VISIT, icon:'🏥' },
+  { date:BLOOD_TEST, label:'Blood Test (CBC)',      done:true,  icon:'🩸' },
+  { date:ULTRASOUND, label:'Ultrasound – 28 weeks', done:true, icon:'🔊' },
 ];
 
 const SUPPLEMENTS = [
@@ -40,10 +41,10 @@ export default function ANCTrackerScreen({ onBack }) {
         <View style={s.nextCard}>
           <View style={s.nextLeft}>
             <Text style={s.nextLabel}>NEXT APPOINTMENT</Text>
-            <Text style={s.nextDate}>24 May 2025</Text>
+            <Text style={s.nextDate}>{NEXT_VISIT}</Text>
             <Text style={s.nextName}>Routine ANC Check</Text>
             <View style={s.countdownPill}>
-              <Text style={s.countdownTxt}>🗓 18 days to go</Text>
+              <Text style={s.countdownTxt}>🗓 {DAYS_TO_VISIT} days to go</Text>
             </View>
           </View>
           <Text style={s.nextEmoji}>🏥</Text>

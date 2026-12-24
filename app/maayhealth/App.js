@@ -89,8 +89,8 @@ function HomeScreen({ navigate }) {
             </View>
             <View style={{ marginLeft: 12, flex: 1 }}>
               <Text style={h.summLabel}>Next ANC Visit</Text>
-              <Text style={h.summValue}>24 May 2025</Text>
-              <Text style={h.summSub}>18 days to go</Text>
+              <Text style={h.summValue}>{NEXT_VISIT}</Text>
+              <Text style={h.summSub}>{DAYS_TO_VISIT} days to go</Text>
             </View>
           </View>
 
@@ -616,6 +616,7 @@ import ScanFlowScreen from './src/screens/scan/ScanScreen';
 
 // Maintenance
 import WeeklySurveyScreen from './src/screens/maintenance/WeeklySurveyScreen';
+import { NEXT_VISIT, DAYS_TO_VISIT } from './src/demoDates';
 
 // ─── Root Router ───────────────────────────────────────────────────────────────
 

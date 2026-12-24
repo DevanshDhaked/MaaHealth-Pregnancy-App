@@ -2,11 +2,12 @@ import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, ScrollView } from 'react-native';
 import { C } from '../../theme/colors';
 import BackButton from '../../components/BackButton';
+import { DUE_DATE } from '../../demoDates';
 
 const ROWS = [
   { icon:'🍽', label:'Cook Assigned',     value:'Laxmi · +91 98765 43210',  action:'Change' },
   { icon:'💰', label:'Weekly Budget',     value:'₹1,500',                    action:'Edit'   },
-  { icon:'🏥', label:'Due Date',          value:'15 August 2025',            action:'Edit'   },
+  { icon:'🏥', label:'Due Date',          value:DUE_DATE,            action:'Edit'   },
   { icon:'🌐', label:'Language',          value:'Hindi (हिन्दी)',              action:'Change' },
   { icon:'📱', label:'Notifications',     value:'WhatsApp + App',            action:'Edit'   },
 ];
